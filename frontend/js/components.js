@@ -1,0 +1,142 @@
+/**
+ * TRIPZEN Shared UI Components (Navbar, Footer & Session Sync)
+ */
+import { api } from './api.js';
+import { escapeHtml, getSvgIcon } from './utils.js';
+
+let currentUserCache = null;
+
+export async function getCurrentUser(force = false) {
+  if (!force && currentUserCache !== null) return currentUserCache;
+  try {
+    const res = await api.get('/auth/me');
+    currentUserCache = res?.data?.user || false;
+  } catch (_) {
+    currentUserCache = false;
+  }
+  return currentUserCache || null;
+}
+
+export function clearUserCache() {
+  currentUserCache = null;
+}
+
+export function renderNavbar(activeKey = 'home', basePrefix = '') {
+  const host = document.getElementById('site-navbar');
+  if (!host) return;
+
+  const p = basePrefix; // '' from index.html, '../' from pages/*.html
+
+  const renderAuthSlot = (user) =>
+    user
+      ? `
+      <a href="${p}pages/dashboard.html" class="btn btn-ghost btn-sm">My Trips</a>
+      <a href="${p}pages/profile.html" class="btn btn-outline btn-sm">${escapeHtml(user.fullName.split(' ')[0] || 'Profile')}</a>
+    `
+      : `
+      <a href="${p}pages/auth.html?mode=login" class="btn btn-ghost">Login</a>
+      <a href="${p}pages/planner.html" class="btn btn-primary">Get Started</a>
+    `;
+
+  host.className = 'navbar';
+  host.innerHTML = `
+    <div class="container nav-inner">
+      <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
+        <span class="brand-mark">${getSvgIcon('compass', 20)}</span>
+        <span>TRIPZEN<span class="accent-dot">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="${p}index.html" class="${activeKey === 'home' ? 'active' : ''}">Home</a></li>
+        <li><a href="${p}pages/destinations.html" class="${activeKey === 'destinations' ? 'active' : ''}">Explore Destinations</a></li>
+        <li><a href="${p}index.html#how-it-works">How It Works</a></li>
+        <li><a href="${p}index.html#features">Features</a></li>
+        <li><a href="${p}index.html#about">About Us</a></li>
+      </ul>
+
+      <div class="nav-actions" id="navActions">
+        ${renderAuthSlot(currentUserCache || null)}
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        ${getSvgIcon('menu', 22)}
+      </button>
+    </div>
+  `;
+
+  const toggle = host.querySelector('#navToggle');
+  toggle?.addEventListener('click', () => {
+    const isOpen = host.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Non-blocking session sync so navbar paints instantly even on static servers
+  getCurrentUser().then((user) => {
+    const actionsEl = host.querySelector('#navActions');
+    if (actionsEl && user) {
+      actionsEl.innerHTML = renderAuthSlot(user);
+    }
+  });
+}
+
+export function renderFooter(basePrefix = '') {
+  const host = document.getElementById('site-footer');
+  if (!host) return;
+  const p = basePrefix;
+  const year = new Date().getFullYear();
+
+  host.className = 'footer';
+  host.innerHTML = `
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="${p}index.html" class="brand-logo">
+            <span class="brand-mark">${getSvgIcon('compass', 20)}</span>
+            <span>TRIPZEN<span class="accent-dot">.</span></span>
+          </a>
+          <p>Your Journey. Your Budget. Your Perfect Plan. Smart, calm, budget-aware travel planning built for real travellers across India and abroad.</p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="#social-instagram" aria-label="Instagram">IG</a>
+            <a href="#social-x" aria-label="X">X</a>
+            <a href="#social-linkedin" aria-label="LinkedIn">in</a>
+            <a href="#social-youtube" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="${p}index.html#about">About TRIPZEN</a></li>
+            <li><a href="${p}pages/destinations.html">Destinations</a></li>
+            <li><a href="${p}pages/planner.html">Smart Trip Planner</a></li>
+            <li><a href="${p}pages/dashboard.html">Trip Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="${p}index.html#how-it-works">How It Works</a></li>
+            <li><a href="${p}index.html#faq">FAQ</a></li>
+            <li><a href="mailto:hello@tripzen.example">Contact Us</a></li>
+            <li><a href="${p}pages/auth.html?mode=login">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Legal & Transparency</h4>
+          <ul class="footer-links">
+            <li><a href="#privacy-policy" data-legal="privacy">Privacy Policy</a></li>
+            <li><a href="#terms" data-legal="terms">Terms & Conditions</a></li>
+            <li><span style="font-size:0.78rem;color:rgba(255,255,255,0.52)">Sample/estimated data used when live travel APIs are unconfigured.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ${year} TRIPZEN. All rights reserved.</span>
+        <span>Built with security, calm pacing, and honest budgeting in mind.</span>
+      </div>
+    </div>
+  `;
+}

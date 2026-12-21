@@ -1,0 +1,40 @@
+{
+  "name": "tripzen-backend",
+  "version": "1.0.0",
+  "description": "TRIPZEN – AI-Powered Smart Travel Planning Platform REST API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node ../database/migrations/run.js",
+    "seed": "node ../database/seeds/run.js",
+    "test": "node --test ../tests/unit/*.test.js ../tests/integration/*.test.js ../tests/security/*.test.js",
+    "test:unit": "node --test ../tests/unit/*.test.js",
+    "test:integration": "node --test ../tests/integration/*.test.js",
+    "test:security": "node --test ../tests/security/*.test.js",
+    "load:k6": "k6 run ../tests/load/k6-tripzen.js",
+    "load:artillery": "npx artillery run ../tests/load/artillery-tripzen.yml"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.9.14",
+    "pg": "^8.12.0",
+    "redis": "^4.7.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  },
+  "private": true
+}

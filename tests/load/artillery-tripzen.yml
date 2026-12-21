@@ -1,0 +1,50 @@
+# TRIPZEN Artillery Load Test Config (100 -> 250 -> 500 -> 750 concurrent arrival ramp)
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 20
+      rampTo: 100
+      name: "Stage 1 - 100 VUs"
+    - duration: 120
+      arrivalRate: 100
+      rampTo: 250
+      name: "Stage 2 - 250 VUs"
+    - duration: 180
+      arrivalRate: 250
+      rampTo: 500
+      name: "Stage 3 - 500 VUs"
+    - duration: 120
+      arrivalRate: 500
+      rampTo: 750
+      name: "Stage 4 - 750 VUs"
+  ensure:
+    p95: 600
+    maxErrorRate: 2
+
+scenarios:
+  - name: "Browse destinations & generate trip"
+    flow:
+      - get:
+          url: "/api/health"
+      - get:
+          url: "/api/destinations?featured=true&limit=6"
+      - post:
+          url: "/api/trips/generate"
+          json:
+            budget: 15000
+            budgetBasis: "total"
+            destinationScope: "domestic"
+            destinationMode: "open"
+            categories: ["mountains"]
+            adults: 2
+            children: 0
+            groupType: "couple"
+            accommodationType: "budget"
+            roomType: "double"
+            foodPreference: "vegetarian"
+            diningStyles: ["local", "budget"]
+            transportModes: ["train"]
+            preferredTransport: "train"
+            durationDays: 4
+            travelStyles: ["relaxed"]

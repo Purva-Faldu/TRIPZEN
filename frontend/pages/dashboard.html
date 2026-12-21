@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Dashboard — TRIPZEN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <header id="site-navbar"></header>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <!-- Empty state when no trip is loaded yet -->
+      <div id="dashEmpty" style="display:none;">
+        <div class="empty-state">
+          <span class="eyebrow">TRIPZEN Dashboard</span>
+          <h3>No active trip plan loaded yet</h3>
+          <p>Start the guided 9-step planner to generate your personalized itinerary, or sign in to view your saved trips.</p>
+          <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+            <a href="./planner.html" class="btn btn-primary btn-lg">Start Planning</a>
+            <a href="./auth.html?mode=login" class="btn btn-outline btn-lg">Login to View Saved Trips</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Trip View -->
+      <div id="dashContent" style="display:none;">
+        <section class="dash-hero">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,0.18);color:#fff;" id="dashStatusBadge">Generated Draft</span>
+            <h1 id="dashTitle">Your Trip Plan</h1>
+            <div class="dash-hero-meta" id="dashMeta"></div>
+          </div>
+          <div class="dash-actions no-print">
+            <button type="button" class="btn btn-secondary btn-sm" id="saveTripBtn">Save Trip</button>
+            <button type="button" class="btn btn-on-dark btn-sm" id="editTripBtn">Edit &amp; Regenerate</button>
+            <button type="button" class="btn btn-on-dark btn-sm" id="shareTripBtn">Share Link</button>
+            <button type="button" class="btn btn-on-dark btn-sm" id="printPdfBtn">Download PDF / Print</button>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteTripBtn" style="display:none;">Delete</button>
+          </div>
+        </section>
+
+        <!-- Budget Alert Banner (shown if insufficient or optimized) -->
+        <div id="budgetAlertBox" style="margin-bottom:1.25rem;"></div>
+
+        <!-- KPI Strip -->
+        <section class="kpi-grid" id="kpiStrip"></section>
+
+        <!-- Tabs -->
+        <nav class="dash-tabs no-print" id="dashTabs" aria-label="Trip sections">
+          <button type="button" class="dash-tab active" data-tab="itinerary">Day-Wise Itinerary</button>
+          <button type="button" class="dash-tab" data-tab="budget">Budget Breakdown</button>
+          <button type="button" class="dash-tab" data-tab="hotels">Hotels (Sample)</button>
+          <button type="button" class="dash-tab" data-tab="food">Food &amp; Dining</button>
+          <button type="button" class="dash-tab" data-tab="transport">Transport Compare</button>
+          <button type="button" class="dash-tab" data-tab="map">Interactive Map</button>
+          <button type="button" class="dash-tab" data-tab="saved">My Saved Trips</button>
+        </nav>
+
+        <!-- Panels -->
+        <section class="tab-panel active" data-panel="itinerary" id="panelItinerary"></section>
+
+        <section class="tab-panel" data-panel="budget" id="panelBudget">
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+              <div>
+                <h2 style="font-size:1.35rem;">Detailed 8-Category Budget Breakdown</h2>
+                <p class="form-hint">Transparent estimates including a reserved emergency buffer.</p>
+              </div>
+              <span class="badge badge-info">Estimated Planning Costs</span>
+            </div>
+            <div class="budget-grid">
+              <div class="chart-box" id="budgetDonutHost"></div>
+              <div class="bar-list" id="budgetBarsHost"></div>
+            </div>
+            <div id="budgetAlternativesHost" style="margin-top:1.5rem;"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="hotels" id="panelHotels"></section>
+        <section class="tab-panel" data-panel="food" id="panelFood"></section>
+        <section class="tab-panel" data-panel="transport" id="panelTransport"></section>
+
+        <section class="tab-panel" data-panel="map" id="panelMap">
+          <div class="card">
+            <h2 style="font-size:1.35rem;margin-bottom:0.35rem;">Destination Route &amp; Locations</h2>
+            <p class="form-hint" style="margin-bottom:1rem;">Pins show sightseeing stops, sample stays, sample dining spots, and the arrival hub.</p>
+            <div class="map-shell" id="tripMapCanvas"></div>
+            <div class="map-legend">
+              <span><strong style="color:#173D35;">● Forest:</strong> Arrival Hub</span>
+              <span><strong style="color:#245447;">● Deep Green:</strong> Sample Hotels</span>
+              <span><strong style="color:#D49A55;">● Warm Gold:</strong> Dietary-Matched Dining</span>
+              <span><strong style="color:#64746B;">● Sage:</strong> Sightseeing &amp; Activities</span>
+            </div>
+            <div id="mapPinList" style="display:grid;gap:0.65rem;margin-top:1.25rem;"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="saved" id="panelSaved"></section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Share / Edit Modal -->
+  <div class="modal-backdrop no-print" id="dashModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Edit Trip</h3>
+        <button type="button" id="closeModalBtn" style="font-size:1.5rem;color:var(--color-text-muted);" aria-label="Close modal">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>
