@@ -104,6 +104,19 @@
         </section>
 
         <section class="tab-panel" data-panel="saved" id="panelSaved"></section>
+
+        <!-- Final Output: Download PDF CTA Card -->
+        <section class="card no-print" id="pdfDownloadSection" style="margin-top:var(--space-8);background:var(--color-mid-soft);border-color:var(--color-mid-alt);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-5);">
+          <div>
+            <span class="eyebrow eyebrow-light" style="margin-bottom:var(--space-2);">Export Your Trip Plan</span>
+            <h2 style="font-size:var(--fs-sub);color:var(--color-dark);margin-bottom:4px;">Ready to take your itinerary anywhere?</h2>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-secondary);margin:0;">Download a clean, multi-page PDF containing your complete budget breakdown, day-wise schedule, stays, food &amp; transport comparison.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-3);">
+            <button type="button" class="btn btn-primary btn-lg" id="bottomDownloadPdfBtn">Download Trip Plan (PDF)</button>
+            <button type="button" class="btn btn-outline btn-lg" id="bottomPrintBtn">Print Full Report</button>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -122,6 +135,7 @@
   <footer id="site-footer"></footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" defer></script>
   <script type="module" src="../js/dashboard.js"></script>
 </body>
 </html>

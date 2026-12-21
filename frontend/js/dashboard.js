@@ -5,6 +5,7 @@ import { renderBudgetDonut, renderBudgetBars } from './charts.js';
 import { renderTripMap } from './map.js';
 import { mountAssistant } from './assistant.js';
 import { generateLocalTripPlan } from './local-planner-engine.js';
+import { downloadTripPdf, openFormattedPrintView } from './pdf-export.js';
 
 const params = new URLSearchParams(window.location.search);
 let currentTrip = null;
@@ -438,7 +439,9 @@ function bindActions() {
     if (e.target.id === 'dashModal') closeModal();
   });
 
-  document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+  document.getElementById('printPdfBtn').addEventListener('click', () => downloadTripPdf(currentTrip));
+  document.getElementById('bottomDownloadPdfBtn')?.addEventListener('click', () => downloadTripPdf(currentTrip));
+  document.getElementById('bottomPrintBtn')?.addEventListener('click', () => openFormattedPrintView(currentTrip));
 
   document.getElementById('saveTripBtn').addEventListener('click', async () => {
     const user = await getCurrentUser();
