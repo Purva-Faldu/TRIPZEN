@@ -5,6 +5,11 @@ import { api } from './api.js';
 import { escapeHtml, getSvgIcon } from './utils.js';
 
 let currentUserCache = null;
+let activeNavKey = null;
+let navObserver = null;
+let navListenersBound = false;
+let scrollLockTimer = null;
+let isProgrammaticScroll = false;
 
 export async function getCurrentUser(force = false) {
   if (!force && currentUserCache !== null) return currentUserCache;
@@ -71,6 +76,8 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
   });
 
   const setActiveNav = (key) => {
+    if (!key || activeNavKey === key) return;
+    activeNavKey = key;
     host.querySelectorAll('.nav-links a[data-nav]').forEach((link) => {
       const isMatch = link.dataset.nav === key;
       link.classList.toggle('active', isMatch);
@@ -82,9 +89,18 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     });
   };
 
+  const lockScrollDetection = (ms = 750) => {
+    isProgrammaticScroll = true;
+    clearTimeout(scrollLockTimer);
+    scrollLockTimer = setTimeout(() => {
+      isProgrammaticScroll = false;
+    }, ms);
+  };
+
   // Close mobile menu and immediately sync active state on click
   host.querySelectorAll('.nav-links a[data-nav]').forEach((link) => {
     link.addEventListener('click', () => {
+      lockScrollDetection(750);
       setActiveNav(link.dataset.nav);
       if (host.classList.contains('menu-open')) {
         host.classList.remove('menu-open');
@@ -92,6 +108,11 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
       }
     });
   });
+
+  if (navObserver) {
+    navObserver.disconnect();
+    navObserver = null;
+  }
 
   if (activeKey === 'home') {
     const hashToKey = {
@@ -101,15 +122,26 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     };
 
     const syncFromHash = () => {
+      lockScrollDetection(750);
       const key = hashToKey[window.location.hash] || 'home';
       setActiveNav(key);
     };
 
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    window.addEventListener('popstate', syncFromHash);
+    // Initial state on load
+    activeNavKey = null;
+    setActiveNav(hashToKey[window.location.hash] || 'home');
 
-    // Scroll-based active section detection on Home page
+    if (!navListenersBound) {
+      navListenersBound = true;
+      window.addEventListener('hashchange', syncFromHash);
+      window.addEventListener('popstate', syncFromHash);
+      window.addEventListener('scroll', () => {
+        if (isProgrammaticScroll) return;
+        if (window.scrollY < 160) setActiveNav('home');
+      }, { passive: true });
+    }
+
+    // Single centralized IntersectionObserver for Home page sections
     const sectionEntries = [
       { id: 'about', key: 'about' },
       { id: 'how-it-works', key: 'how-it-works' },
@@ -120,7 +152,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
 
     if (sectionEntries.length && 'IntersectionObserver' in window) {
       const visible = new Set();
-      const observer = new IntersectionObserver(
+      navObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             const match = sectionEntries.find((s) => s.el === entry.target);
@@ -128,6 +160,8 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
             if (entry.isIntersecting) visible.add(match.key);
             else visible.delete(match.key);
           });
+
+          if (isProgrammaticScroll) return;
 
           if (window.scrollY < 160) {
             setActiveNav('home');
@@ -138,12 +172,10 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
         },
         { rootMargin: '-35% 0px -45% 0px', threshold: 0 }
       );
-      sectionEntries.forEach((s) => observer.observe(s.el));
-      window.addEventListener('scroll', () => {
-        if (window.scrollY < 160 && !window.location.hash) setActiveNav('home');
-      }, { passive: true });
+      sectionEntries.forEach((s) => navObserver.observe(s.el));
     }
   } else {
+    activeNavKey = null;
     setActiveNav(activeKey);
   }
 

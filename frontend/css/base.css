@@ -471,7 +471,8 @@ button {
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 200ms ease;
+  pointer-events: none;
+  transition: none;
 }
 
 .nav-links a:hover, .nav-links a.active {
@@ -480,6 +481,7 @@ button {
 
 .nav-links a.active::after {
   transform: scaleX(1);
+  transition: transform 180ms ease;
 }
 
 .nav-actions {
