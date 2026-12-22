@@ -47,11 +47,11 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="${p}index.html" class="${activeKey === 'home' ? 'active' : ''}">Home</a></li>
-        <li><a href="${p}pages/destinations.html" class="${activeKey === 'destinations' ? 'active' : ''}">Explore Destinations</a></li>
-        <li><a href="${p}index.html#how-it-works">How It Works</a></li>
-        <li><a href="${p}index.html#features">Features</a></li>
-        <li><a href="${p}index.html#about">About Us</a></li>
+        <li><a href="${p}index.html" data-nav="home">Home</a></li>
+        <li><a href="${p}pages/destinations.html" data-nav="destinations">Explore Destinations</a></li>
+        <li><a href="${p}index.html#how-it-works" data-nav="how-it-works">How It Works</a></li>
+        <li><a href="${p}index.html#features" data-nav="features">Features</a></li>
+        <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
       </ul>
 
       <div class="nav-actions" id="navActions">
@@ -69,6 +69,83 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     const isOpen = host.classList.toggle('menu-open');
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
+
+  const setActiveNav = (key) => {
+    host.querySelectorAll('.nav-links a[data-nav]').forEach((link) => {
+      const isMatch = link.dataset.nav === key;
+      link.classList.toggle('active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  // Close mobile menu and immediately sync active state on click
+  host.querySelectorAll('.nav-links a[data-nav]').forEach((link) => {
+    link.addEventListener('click', () => {
+      setActiveNav(link.dataset.nav);
+      if (host.classList.contains('menu-open')) {
+        host.classList.remove('menu-open');
+        toggle?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  if (activeKey === 'home') {
+    const hashToKey = {
+      '#how-it-works': 'how-it-works',
+      '#features': 'features',
+      '#about': 'about',
+    };
+
+    const syncFromHash = () => {
+      const key = hashToKey[window.location.hash] || 'home';
+      setActiveNav(key);
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+
+    // Scroll-based active section detection on Home page
+    const sectionEntries = [
+      { id: 'about', key: 'about' },
+      { id: 'how-it-works', key: 'how-it-works' },
+      { id: 'features', key: 'features' },
+    ]
+      .map((s) => ({ ...s, el: document.getElementById(s.id) }))
+      .filter((s) => s.el);
+
+    if (sectionEntries.length && 'IntersectionObserver' in window) {
+      const visible = new Set();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const match = sectionEntries.find((s) => s.el === entry.target);
+            if (!match) return;
+            if (entry.isIntersecting) visible.add(match.key);
+            else visible.delete(match.key);
+          });
+
+          if (window.scrollY < 160) {
+            setActiveNav('home');
+          } else if (visible.size > 0) {
+            const firstVisible = sectionEntries.find((s) => visible.has(s.key));
+            if (firstVisible) setActiveNav(firstVisible.key);
+          }
+        },
+        { rootMargin: '-35% 0px -45% 0px', threshold: 0 }
+      );
+      sectionEntries.forEach((s) => observer.observe(s.el));
+      window.addEventListener('scroll', () => {
+        if (window.scrollY < 160 && !window.location.hash) setActiveNav('home');
+      }, { passive: true });
+    }
+  } else {
+    setActiveNav(activeKey);
+  }
 
   // Non-blocking session sync so navbar paints instantly even on static servers
   getCurrentUser().then((user) => {

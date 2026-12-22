@@ -457,14 +457,10 @@ button {
   color: var(--color-text-secondary);
   padding: 6px 2px;
   position: relative;
-  transition: color var(--transition-fast);
+  transition: color 200ms ease;
 }
 
-.nav-links a:hover, .nav-links a.active {
-  color: var(--color-dark);
-}
-
-.nav-links a.active::after {
+.nav-links a::after {
   content: '';
   position: absolute;
   left: 0;
@@ -473,6 +469,17 @@ button {
   height: 2px;
   background: var(--color-dark);
   border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 200ms ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--color-dark);
+}
+
+.nav-links a.active::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
