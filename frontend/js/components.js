@@ -173,7 +173,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
             if (firstVisible) setActiveNav(firstVisible.key);
           }
         },
-        { rootMargin: '-35% 0px -45% 0px', threshold: 0 }
+        { rootMargin: '-80px 0px -55% 0px', threshold: 0 }
       );
       sectionEntries.forEach((s) => navObserver.observe(s.el));
     }

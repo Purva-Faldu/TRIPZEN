@@ -125,7 +125,7 @@ const PREVIEW_DESTINATIONS = [
   {
     id: 'dest-dubai', slug: 'dubai', name: 'Dubai', stateOrRegion: 'Dubai', country: 'United Arab Emirates', scope: 'international',
     shortDescription: 'Futuristic skyline, desert safaris, waterfront souks and world-class dining.',
-    imageUrl: '/assets/images/cat-deserts.jpg', bestSeason: 'Nov – Mar', dailyBudgetMin: 5600, dailyBudgetMid: 10200,
+    imageUrl: '/assets/images/dest-dubai.jpg', bestSeason: 'Nov – Mar', dailyBudgetMin: 5600, dailyBudgetMid: 10200,
     lat: 25.2048, lng: 55.2708, rating: 4.7, categories: ['city', 'deserts', 'adventure', 'romantic', 'cultural'],
     attractions: [
       { name: 'Al Fahidi District & Abra Boat', area: 'Old Dubai', durationHrs: 2.5, cost: 120, lat: 25.2636, lng: 55.2972, type: 'sightseeing', tag: 'cultural' },
@@ -140,7 +140,7 @@ const PREVIEW_DESTINATIONS = [
   {
     id: 'dest-alps', slug: 'interlaken', name: 'Interlaken & Alps', stateOrRegion: 'Bernese Oberland', country: 'Switzerland', scope: 'international',
     shortDescription: 'Turquoise alpine lakes, glacier railways and storybook mountain villages.',
-    imageUrl: '/assets/images/cat-mountains.jpg', bestSeason: 'May – Sep', dailyBudgetMin: 11200, dailyBudgetMid: 18500,
+    imageUrl: '/assets/images/dest-interlaken.jpg', bestSeason: 'May – Sep', dailyBudgetMin: 11200, dailyBudgetMid: 18500,
     lat: 46.6863, lng: 7.8632, rating: 4.9, categories: ['mountains', 'snow', 'lakes', 'romantic', 'adventure'],
     attractions: [
       { name: 'Harder Kulm Viewpoint', area: 'Interlaken', durationHrs: 2, cost: 3400, lat: 46.6974, lng: 7.8511, type: 'sightseeing', tag: 'photography' },
