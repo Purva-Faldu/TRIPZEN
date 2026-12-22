@@ -9,7 +9,7 @@ export const LOCAL_CATEGORIES = [
   { slug: 'forests', name: 'Forests and Jungles', shortName: 'Forests', description: 'Emerald canopies and peaceful retreats.', imageUrl: '/assets/images/cat-forests.jpg' },
   { slug: 'historical', name: 'Historical Places', shortName: 'Historical Places', description: 'Forts, palaces and heritage stories.', imageUrl: '/assets/images/cat-historical.jpg' },
   { slug: 'deserts', name: 'Deserts', shortName: 'Deserts', description: 'Golden dunes and star-filled camps.', imageUrl: '/assets/images/cat-deserts.jpg' },
-  { slug: 'adventure', name: 'Adventure', shortName: 'Adventure', description: 'Trekking, rafting and scenic thrills.', imageUrl: '/assets/images/cat-mountains.jpg' },
+  { slug: 'adventure', name: 'Adventure', shortName: 'Adventure', description: 'Trekking, rafting and scenic thrills.', imageUrl: '/assets/images/cat-adventure.jpg' },
   { slug: 'spiritual', name: 'Religious and Spiritual', shortName: 'Spiritual Places', description: 'Sacred ghats, temples and mindful calm.', imageUrl: '/assets/images/cat-spiritual.jpg' },
   { slug: 'wildlife', name: 'Wildlife and National Parks', shortName: 'Wildlife', description: 'Safaris and biodiversity sanctuaries.', imageUrl: '/assets/images/cat-forests.jpg' },
   { slug: 'lakes', name: 'Lakes and Waterfalls', shortName: 'Lakes & Waterfalls', description: 'Tranquil watersides and cascading falls.', imageUrl: '/assets/images/cat-forests.jpg' },

@@ -13,7 +13,7 @@ const CATEGORIES = [
   { slug: 'forests', name: 'Forests and Jungles', shortName: 'Forests', description: 'Dense canopies, emerald trails and peaceful nature retreats.', imageUrl: '/assets/images/cat-forests.jpg', icon: 'trees' },
   { slug: 'historical', name: 'Historical Places', shortName: 'Historical', description: 'Forts, palaces, ancient ruins and timeless architectural stories.', imageUrl: '/assets/images/cat-historical.jpg', icon: 'landmark' },
   { slug: 'deserts', name: 'Deserts', shortName: 'Deserts', description: 'Golden dunes, star-filled skies and vibrant heritage towns.', imageUrl: '/assets/images/cat-deserts.jpg', icon: 'sun' },
-  { slug: 'adventure', name: 'Adventure', shortName: 'Adventure', description: 'Trekking, rafting, paragliding and adrenaline-packed journeys.', imageUrl: '/assets/images/cat-mountains.jpg', icon: 'compass' },
+  { slug: 'adventure', name: 'Adventure', shortName: 'Adventure', description: 'Trekking, rafting, paragliding and adrenaline-packed journeys.', imageUrl: '/assets/images/cat-adventure.jpg', icon: 'compass' },
   { slug: 'spiritual', name: 'Religious and Spiritual', shortName: 'Spiritual', description: 'Sacred ghats, serene temples, monasteries and mindful travel.', imageUrl: '/assets/images/cat-spiritual.jpg', icon: 'sparkles' },
   { slug: 'wildlife', name: 'Wildlife and National Parks', shortName: 'Wildlife', description: 'Guided safaris, rich biodiversity and conservation sanctuaries.', imageUrl: '/assets/images/cat-forests.jpg', icon: 'binoculars' },
   { slug: 'lakes', name: 'Lakes and Waterfalls', shortName: 'Lakes & Falls', description: 'Tranquil watersides, boating loops and cascading falls.', imageUrl: '/assets/images/cat-forests.jpg', icon: 'waves' },
