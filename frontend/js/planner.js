@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { renderNavbar, renderFooter } from './components.js';
+import { renderNavbar, renderFooter, getCurrentUser, clearUserCache } from './components.js';
 import { escapeHtml, formatINR, formatLabel, showToast } from './utils.js';
 import { LOCAL_CATEGORIES, LOCAL_DESTINATIONS } from './data/catalog-data.js';
 import { generateLocalTripPlan } from './local-planner-engine.js';
@@ -59,8 +59,19 @@ async function init() {
     if (dRes.status === 'fulfilled' && dRes.value?.data?.items?.length) destinations = dRes.value.data.items;
   } catch (_) {}
 
+  // Restore non-sensitive 10-stage planner draft if present (e.g., after refresh)
+  try {
+    const savedDraft = sessionStorage.getItem('tripzen_planner_draft');
+    if (savedDraft) {
+      const parsed = JSON.parse(savedDraft);
+      if (parsed && typeof parsed === 'object') Object.assign(state, parsed);
+    }
+  } catch (_) {}
+
   // Pre-apply destination URL hint if supplied
-  if (state.destinationSlug) {
+  if (params.get('destination')) {
+    state.destinationSlug = params.get('destination');
+    state.destinationMode = 'specific';
     const matched = destinations.find((d) => d.slug === state.destinationSlug);
     if (matched) {
       state.destinationScope = matched.scope;
@@ -72,7 +83,8 @@ async function init() {
   renderDestinationSuggestions();
   syncScopeButtons();
   bindEvents();
-  goToStep(1);
+  bindAuthModal();
+  goToStep(state.step || 1);
 }
 
 function renderPills() {
@@ -100,6 +112,7 @@ function goToStep(stepNum) {
   document.getElementById('generateTripBtn').style.display = state.step === STEPS.length ? 'inline-flex' : 'none';
 
   renderPills();
+  try { sessionStorage.setItem('tripzen_planner_draft', JSON.stringify(state)); } catch (_) {}
   if (state.step === 10) renderReview();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -380,56 +393,175 @@ function bindEvents() {
     goToStep(state.step + 1);
   });
 
-  // Final Submit -> Backend Itinerary Engine
+  // Final Submit -> Strict Mandatory Auth Check -> Generate & Save
   document.getElementById('generateTripBtn').addEventListener('click', async () => {
-    const btn = document.getElementById('generateTripBtn');
     setAlert('');
-    btn.disabled = true;
-    btn.textContent = 'Generating Itinerary…';
+    const user = await getCurrentUser(true);
+    if (!user) {
+      openAuthModal();
+      return;
+    }
+    await executeTripGeneration();
+  });
+}
 
-    const payload = {
-      budget: Math.round(Number(state.budget) || 15000),
-      budgetBasis: state.budgetBasis,
-      destinationScope: state.destinationScope,
-      destinationMode: state.destinationMode,
-      destinationSlug: state.destinationSlug,
-      destinationQuery: state.destinationQuery || null,
-      categories: state.categories,
-      adults: state.adults,
-      children: state.children,
-      groupType: state.groupType,
-      startDate: state.startDate || null,
-      endDate: state.endDate || null,
-      accommodationType: state.accommodationType,
-      roomType: state.roomType,
-      foodPreference: state.foodPreference,
-      diningStyles: state.diningStyles,
-      transportModes: state.transportModes,
-      preferredTransport: state.preferredTransport,
-      durationDays: state.durationDays,
-      travelStyles: state.travelStyles.length ? state.travelStyles : ['balanced'],
-    };
+function buildTripPayload() {
+  return {
+    budget: Math.round(Number(state.budget) || 15000),
+    budgetBasis: state.budgetBasis,
+    destinationScope: state.destinationScope,
+    destinationMode: state.destinationMode,
+    destinationSlug: state.destinationSlug,
+    destinationQuery: state.destinationQuery || null,
+    categories: state.categories,
+    adults: state.adults,
+    children: state.children,
+    groupType: state.groupType,
+    startDate: state.startDate || null,
+    endDate: state.endDate || null,
+    accommodationType: state.accommodationType,
+    roomType: state.roomType,
+    foodPreference: state.foodPreference,
+    diningStyles: state.diningStyles,
+    transportModes: state.transportModes,
+    preferredTransport: state.preferredTransport,
+    durationDays: state.durationDays,
+    travelStyles: state.travelStyles.length ? state.travelStyles : ['balanced'],
+  };
+}
 
-    try {
-      const res = await api.post('/trips/generate', payload);
-      // Store generated draft strictly in sessionStorage (non-sensitive plan JSON only)
-      sessionStorage.setItem('tripzen_active_plan', JSON.stringify(res.data));
-      showToast('Your personalized trip plan is ready!', 'success');
+async function executeTripGeneration() {
+  const btn = document.getElementById('generateTripBtn');
+  setAlert('');
+  btn.disabled = true;
+  btn.textContent = 'Generating Itinerary…';
+
+  const payload = buildTripPayload();
+
+  try {
+    // Authenticated save + generate on backend
+    const res = await api.post('/trips', payload);
+    sessionStorage.removeItem('tripzen_planner_draft');
+    sessionStorage.removeItem('tripzen_active_plan');
+    showToast('Your personalized trip plan is ready and saved!', 'success');
+    window.location.href = `./dashboard.html?tripId=${encodeURIComponent(res.data.id)}`;
+  } catch (err) {
+    if (err.status === 401 || err.code === 'AUTH_REQUIRED') {
+      openAuthModal();
+    } else if (err.status === 503 || err.status === 0 || err.code === 'BACKEND_OFFLINE' || err.code === 'NETWORK_ERROR') {
+      const localPlan = generateLocalTripPlan(payload);
+      sessionStorage.setItem('tripzen_active_plan', JSON.stringify(localPlan));
+      sessionStorage.removeItem('tripzen_planner_draft');
+      showToast('Trip plan generated in local preview mode!', 'success');
       window.location.href = './dashboard.html?source=draft';
+    } else {
+      const detail = err.details?.[0]?.message;
+      setAlert(detail || err.message);
+      showToast('Could not generate plan. Check inputs.', 'error');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generate My Trip Plan';
+  }
+}
+
+function openAuthModal() {
+  const modal = document.getElementById('plannerAuthModal');
+  if (!modal) return;
+  document.getElementById('plannerAuthAlert').innerHTML = '';
+  modal.classList.add('open');
+  document.getElementById('pLoginEmail')?.focus();
+}
+
+function closeAuthModal() {
+  document.getElementById('plannerAuthModal')?.classList.remove('open');
+}
+
+function bindAuthModal() {
+  const modal = document.getElementById('plannerAuthModal');
+  if (!modal) return;
+
+  const tabs = document.getElementById('plannerAuthTabs');
+  const loginForm = document.getElementById('plannerLoginForm');
+  const regForm = document.getElementById('plannerRegisterForm');
+  const alertEl = document.getElementById('plannerAuthAlert');
+
+  const setModalAlert = (msg, type = 'danger') => {
+    alertEl.innerHTML = msg ? `<div class="notice notice-${type}">${escapeHtml(msg)}</div>` : '';
+  };
+
+  document.getElementById('closePlannerAuthBtn')?.addEventListener('click', closeAuthModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeAuthModal();
+  });
+
+  tabs?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-auth-tab]');
+    if (!btn) return;
+    const mode = btn.dataset.authTab;
+    setModalAlert('');
+    tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+    loginForm.style.display = mode === 'login' ? 'flex' : 'none';
+    regForm.style.display = mode === 'register' ? 'flex' : 'none';
+  });
+
+  modal.querySelectorAll('.toggle-pwd-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const isPwd = input.type === 'password';
+      input.type = isPwd ? 'text' : 'password';
+      btn.textContent = isPwd ? 'Hide' : 'Show';
+    });
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setModalAlert('');
+    const submitBtn = document.getElementById('pLoginSubmitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in…';
+    try {
+      await api.post('/auth/login', {
+        email: document.getElementById('pLoginEmail').value.trim(),
+        password: document.getElementById('pLoginPassword').value,
+      });
+      clearUserCache();
+      renderNavbar('planner', '../');
+      closeAuthModal();
+      showToast('Signed in! Generating your trip plan…', 'success');
+      await executeTripGeneration();
     } catch (err) {
-      if (err.status === 503 || err.status === 0 || err.code === 'BACKEND_OFFLINE' || err.code === 'NETWORK_ERROR') {
-        const localPlan = generateLocalTripPlan(payload);
-        sessionStorage.setItem('tripzen_active_plan', JSON.stringify(localPlan));
-        showToast('Trip plan generated in local preview mode!', 'success');
-        window.location.href = './dashboard.html?source=draft';
-      } else {
-        const detail = err.details?.[0]?.message;
-        setAlert(detail || err.message);
-        showToast('Could not generate plan. Check inputs.', 'error');
-      }
+      setModalAlert(err.message || 'Sign in failed. Please check your credentials.');
     } finally {
-      btn.disabled = false;
-      btn.textContent = 'Generate My Trip Plan';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Login & Generate My Trip';
+    }
+  });
+
+  regForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setModalAlert('');
+    const submitBtn = document.getElementById('pRegSubmitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Creating account…';
+    try {
+      await api.post('/auth/register', {
+        fullName: document.getElementById('pRegName').value.trim(),
+        email: document.getElementById('pRegEmail').value.trim(),
+        password: document.getElementById('pRegPassword').value,
+      });
+      clearUserCache();
+      renderNavbar('planner', '../');
+      closeAuthModal();
+      showToast('Account created! Generating your trip plan…', 'success');
+      await executeTripGeneration();
+    } catch (err) {
+      const detail = err.details?.[0]?.message;
+      setModalAlert(detail || err.message || 'Could not create account.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create Free Account & Generate';
     }
   });
 }

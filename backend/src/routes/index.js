@@ -43,8 +43,8 @@ router.post('/destinations/:slug/save', requireAuth, destCtrl.toggleSaveDestinat
 router.get('/saved-destinations', requireAuth, destCtrl.getMySavedDestinations);
 router.get('/testimonials', destCtrl.getTestimonials);
 
-// Trip planner & dashboard routes
-router.post('/trips/generate', tripGenerateLimiter, validate(generateTripSchema), tripCtrl.generateTrip);
+// Trip planner & dashboard routes (strictly require authentication to generate & save)
+router.post('/trips/generate', requireAuth, tripGenerateLimiter, validate(generateTripSchema), tripCtrl.generateTrip);
 router.post('/trips', requireAuth, validate(generateTripSchema), tripCtrl.saveTrip);
 router.get('/trips', requireAuth, tripCtrl.listMyTrips);
 router.get('/trips/:id', requireAuth, tripCtrl.getTripDetail);

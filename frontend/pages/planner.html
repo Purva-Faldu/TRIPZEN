@@ -287,6 +287,67 @@
     </div>
   </main>
 
+  <!-- Mandatory Authentication Modal (Stage 10 Gate) -->
+  <div class="modal-backdrop no-print" id="plannerAuthModal" role="dialog" aria-modal="true" aria-labelledby="plannerAuthTitle">
+    <div class="modal-box">
+      <div class="modal-header" style="margin-bottom:var(--space-3);">
+        <div>
+          <span class="eyebrow" style="margin-bottom:var(--space-2);">Required Before Generation</span>
+          <h2 id="plannerAuthTitle" style="font-size:var(--fs-sub);color:var(--color-dark);">Your Journey Starts with TRIPZEN</h2>
+        </div>
+        <button type="button" id="closePlannerAuthBtn" style="font-size:1.5rem;color:var(--color-text-muted);" aria-label="Close login modal">×</button>
+      </div>
+      <p style="font-size:var(--fs-sm);color:var(--color-text-secondary);margin-bottom:var(--space-5);">
+        Your trip preferences are ready! Sign in or create your free account to generate and save your personalized travel itinerary.
+      </p>
+
+      <div class="segmented" id="plannerAuthTabs" style="width:100%;margin-bottom:var(--space-5);">
+        <button type="button" class="active" data-auth-tab="login" style="flex:1;">Login to Existing Account</button>
+        <button type="button" data-auth-tab="register" style="flex:1;">Create Free Account</button>
+      </div>
+
+      <div id="plannerAuthAlert" style="margin-bottom:var(--space-4);"></div>
+
+      <form id="plannerLoginForm" style="display:flex;flex-direction:column;gap:var(--space-4);">
+        <div class="form-group">
+          <label class="form-label" for="pLoginEmail">Email Address</label>
+          <input class="form-input" id="pLoginEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pLoginPassword">Password</label>
+          <div style="position:relative;">
+            <input class="form-input" id="pLoginPassword" type="password" required placeholder="Enter your password" autocomplete="current-password" style="padding-right:64px;" />
+            <button type="button" class="btn-ghost btn-sm toggle-pwd-btn" data-target="pLoginPassword" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;padding:4px 8px;">Show</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);">
+          <span class="form-hint">Your 10-stage trip data is preserved.</span>
+          <a href="./auth.html?mode=forgot" style="color:var(--color-dark);font-weight:600;">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" id="pLoginSubmitBtn">Login &amp; Generate My Trip</button>
+      </form>
+
+      <form id="plannerRegisterForm" style="display:none;flex-direction:column;gap:var(--space-4);">
+        <div class="form-group">
+          <label class="form-label" for="pRegName">Full Name</label>
+          <input class="form-input" id="pRegName" type="text" required minlength="2" placeholder="Your full name" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pRegEmail">Email Address</label>
+          <input class="form-input" id="pRegEmail" type="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pRegPassword">Password</label>
+          <div style="position:relative;">
+            <input class="form-input" id="pRegPassword" type="password" required minlength="8" placeholder="At least 8 chars with letter & number" autocomplete="new-password" style="padding-right:64px;" />
+            <button type="button" class="btn-ghost btn-sm toggle-pwd-btn" data-target="pRegPassword" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;padding:4px 8px;">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" id="pRegSubmitBtn">Create Free Account &amp; Generate</button>
+      </form>
+    </div>
+  </div>
+
   <footer id="site-footer"></footer>
   <script type="module" src="../js/planner.js"></script>
 </body>

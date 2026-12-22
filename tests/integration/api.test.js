@@ -18,7 +18,7 @@ test('GET /api/health returns healthy status', async () => {
   assert.equal(res.body.status, 'ok');
 });
 
-test('POST /api/trips/generate works without authentication', async () => {
+test('POST /api/trips/generate rejects unauthenticated requests with 401', async () => {
   const res = await request(app).post('/api/trips/generate').send({
     budget: 15000,
     budgetBasis: 'total',
@@ -38,10 +38,7 @@ test('POST /api/trips/generate works without authentication', async () => {
     durationDays: 4,
     travelStyles: ['relaxed'],
   });
-  assert.equal(res.status, 200);
-  assert.equal(res.body.success, true);
-  assert.equal(res.body.data.itinerary.length, 4);
-  assert.equal(res.body.data.budget.lineItems.length, 8);
+  assert.equal(res.status, 401);
 });
 
 test('Full auth -> save trip -> share -> delete flow', async () => {
