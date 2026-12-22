@@ -471,6 +471,7 @@ button {
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: center;
+  visibility: hidden;
   pointer-events: none;
   transition: none;
 }
@@ -480,6 +481,7 @@ button {
 }
 
 .nav-links a.active::after {
+  visibility: visible;
   transform: scaleX(1);
   transition: transform 180ms ease;
 }

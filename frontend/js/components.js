@@ -89,12 +89,15 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     });
   };
 
-  const lockScrollDetection = (ms = 750) => {
+  const lockScrollDetection = (ms = 1400) => {
     isProgrammaticScroll = true;
     clearTimeout(scrollLockTimer);
-    scrollLockTimer = setTimeout(() => {
+    const unlock = () => {
+      clearTimeout(scrollLockTimer);
       isProgrammaticScroll = false;
-    }, ms);
+    };
+    window.addEventListener('scrollend', unlock, { once: true });
+    scrollLockTimer = setTimeout(unlock, ms);
   };
 
   // Close mobile menu and immediately sync active state on click
