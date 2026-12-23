@@ -1,7 +1,8 @@
 import { api } from './api.js';
 import { renderNavbar, renderFooter } from './components.js';
 import { escapeHtml, formatINR } from './utils.js';
-import { LOCAL_CATEGORIES, LOCAL_DESTINATIONS, DEMO_REVIEWS } from './data/catalog-data.js';
+import { LOCAL_DESTINATIONS, DEMO_REVIEWS } from './data/catalog-data.js';
+import { initVibesExplorer } from './vibes-explorer.js';
 
 const LANDING_CATEGORY_SLUGS = [
   { slug: 'beaches', label: 'Beaches', sub: 'Coastlines & coves' },
@@ -17,25 +18,22 @@ const LANDING_CATEGORY_SLUGS = [
 async function init() {
   renderNavbar('home', '');
   renderFooter('');
+  initVibesExplorer('vibesExplorer');
 
-  let categories = LOCAL_CATEGORIES;
   let destinations = LOCAL_DESTINATIONS.filter((d) => d.isFeatured);
   let reviews = DEMO_REVIEWS;
 
   try {
-    const [catRes, destRes, revRes] = await Promise.allSettled([
-      api.get('/categories'),
+    const [destRes, revRes] = await Promise.allSettled([
       api.get('/destinations?featured=true&limit=6'),
       api.get('/testimonials'),
     ]);
-    if (catRes.status === 'fulfilled' && catRes.value?.data?.length) categories = catRes.value.data;
     if (destRes.status === 'fulfilled' && destRes.value?.data?.items?.length) destinations = destRes.value.data.items;
     if (revRes.status === 'fulfilled' && revRes.value?.data?.length) reviews = revRes.value.data;
   } catch (_) {
     // Graceful static fallback when browsing without running API server
   }
 
-  renderCategories(categories);
   renderDestinations(destinations);
   renderTestimonials(reviews);
   bindFaq();
