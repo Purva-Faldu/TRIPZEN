@@ -43,8 +43,38 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
       <a href="${p}pages/planner.html" class="btn btn-primary">Get Started</a>
     `;
 
-  host.className = 'navbar';
-  host.innerHTML = `
+  const isHeroHome = activeKey === 'home';
+  host.className = isHeroHome ? 'navbar navbar-hero' : 'navbar';
+  host.innerHTML = isHeroHome
+    ? `
+    <div class="container nav-inner-centered">
+      <ul class="nav-links nav-group-left" id="navLinks">
+        <li><a href="${p}index.html" data-nav="home">Home</a></li>
+        <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
+        <li><a href="${p}pages/destinations.html" data-nav="destinations">Explore Destinations</a></li>
+        <li aria-hidden="true"><span class="nav-indicator" id="navIndicator"></span></li>
+      </ul>
+
+      <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
+        <span class="brand-mark">${getSvgIcon('compass', 20)}</span>
+        <span>TRIPZEN<span class="accent-dot">.</span></span>
+      </a>
+
+      <div class="nav-group-right">
+        <ul class="nav-links">
+          <li><a href="${p}index.html#how-it-works" data-nav="how-it-works">How It Works</a></li>
+          <li><a href="${p}index.html#features" data-nav="features">Features</a></li>
+        </ul>
+        <div class="nav-actions" id="navActions">
+          ${renderAuthSlot(currentUserCache || null)}
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          ${getSvgIcon('menu', 22)}
+        </button>
+      </div>
+    </div>
+    `
+    : `
     <div class="container nav-inner">
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
         <span class="brand-mark">${getSvgIcon('compass', 20)}</span>
@@ -69,6 +99,14 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
       </button>
     </div>
   `;
+
+  if (isHeroHome) {
+    const syncHeroScroll = () => {
+      host.classList.toggle('navbar-scrolled', window.scrollY > 40);
+    };
+    syncHeroScroll();
+    window.addEventListener('scroll', syncHeroScroll, { passive: true });
+  }
 
   const toggle = host.querySelector('#navToggle');
   toggle?.addEventListener('click', () => {
