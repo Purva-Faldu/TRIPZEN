@@ -5,14 +5,14 @@
 import { escapeHtml, formatINR } from './utils.js';
 
 const CHART_COLORS = [
-  '#173D35', // Transportation - Primary Dark Forest
-  '#245447', // Accommodation - Dark Hover Forest
-  '#D49A55', // Food - Warm Gold Accent
-  '#4A6B60', // Sightseeing - Deep Sage
-  '#64746B', // Activities - Secondary Text Sage
-  '#87948C', // Local Transport - Muted Sage
-  '#A8BDB1', // Shopping - Primary Mid-tone
-  '#C4D4CA', // Emergency Buffer - Light Mid-tone
+  '#092631', // Transportation - Deep Navy
+  '#0F3746', // Accommodation - Navy Surface
+  '#D5AC62', // Food - Champagne Gold
+  '#B88A45', // Sightseeing - Antique Gold
+  '#3F5259', // Activities - Slate Navy
+  '#77756E', // Local Transport - Muted Charcoal
+  '#B8AD9B', // Shopping - Warm Taupe
+  '#DFD1BA', // Emergency Buffer - Soft Cream
 ];
 
 export function renderBudgetDonut(container, lineItems, totalEst) {

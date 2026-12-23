@@ -38,10 +38,10 @@ function collectPins(trip) {
 }
 
 const PIN_COLORS = {
-  hub: '#173D35',   // Dark Forest
-  hotel: '#245447', // Forest Hover
-  food: '#D49A55',  // Warm Gold Accent
-  spot: '#64746B',  // Sage Slate
+  hub: '#071C25',   // Midnight Navy
+  hotel: '#092631', // Deep Navy
+  food: '#D5AC62',  // Champagne Gold
+  spot: '#77756E',  // Muted Charcoal
 };
 
 function renderSvgRouteMap(container, trip, pins) {
@@ -81,7 +81,7 @@ function renderSvgRouteMap(container, trip, pins) {
 
   const markersSvg = pins.map((p, i) => {
     const pt = project(p.lat, p.lng);
-    const color = PIN_COLORS[p.kind] || '#173D35';
+    const color = PIN_COLORS[p.kind] || '#092631';
     return `
       <g>
         <circle cx="${pt.x}" cy="${pt.y}" r="11" fill="${color}" stroke="#FFFFFF" stroke-width="3" />
@@ -103,7 +103,7 @@ function renderSvgRouteMap(container, trip, pins) {
           </pattern>
         </defs>
         <rect width="${W}" height="${H}" fill="url(#grid)" />
-        <polyline points="${polylinePts}" fill="none" stroke="#173D35" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.72" />
+        <polyline points="${polylinePts}" fill="none" stroke="#092631" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.72" />
         ${markersSvg}
       </svg>
     </div>
@@ -129,7 +129,7 @@ export function renderTripMap(mapContainerId, listContainerId, trip) {
 
       const routeCoords = [];
       pins.forEach((p, idx) => {
-        const color = PIN_COLORS[p.kind] || '#173D35';
+        const color = PIN_COLORS[p.kind] || '#092631';
         const marker = window.L.circleMarker([p.lat, p.lng], {
           radius: 9,
           fillColor: color,
@@ -142,7 +142,7 @@ export function renderTripMap(mapContainerId, listContainerId, trip) {
       });
 
       if (routeCoords.length > 1) {
-        window.L.polyline(routeCoords, { color: '#173D35', weight: 3, dashArray: '6,6' }).addTo(map);
+        window.L.polyline(routeCoords, { color: '#092631', weight: 3, dashArray: '6,6' }).addTo(map);
       }
       const group = window.L.featureGroup(pins.map((p) => window.L.marker([p.lat, p.lng])));
       map.fitBounds(group.getBounds().pad(0.2));
@@ -157,7 +157,7 @@ export function renderTripMap(mapContainerId, listContainerId, trip) {
   if (listHost) {
     listHost.innerHTML = pins.map((p, idx) => {
       const mapsUrl = safeExternalUrl(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.lat},${p.lng}`)}`);
-      const color = PIN_COLORS[p.kind] || '#173D35';
+      const color = PIN_COLORS[p.kind] || '#092631';
       return `
         <div class="card" style="padding:0.85rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
           <div style="display:flex;align-items:center;gap:0.75rem;">

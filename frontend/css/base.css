@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRIPZEN Base Styles, Shared Components, Navbar, Forms, Cards & Footer
+   TRIPZEN Base Styles — Luxury Editorial System
    ========================================================================== */
 
 *, *::before, *::after {
@@ -25,10 +25,10 @@ body {
 
 h1, h2, h3, h4, h5 {
   font-family: var(--font-heading);
-  line-height: 1.2;
-  color: var(--color-dark-alt);
+  line-height: 1.12;
+  color: var(--color-dark);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 h1, h2 {
@@ -121,12 +121,14 @@ button {
   align-items: center;
   gap: var(--space-2);
   font-size: var(--fs-label);
-  font-weight: 500;
-  color: var(--color-dark);
-  background: var(--color-mid-soft);
-  border: 1px solid var(--color-mid-alt);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-hover);
+  background: transparent;
+  border-bottom: 1px solid var(--color-accent);
+  padding: 0 0 6px 0;
+  border-radius: 0;
   margin-bottom: var(--space-4);
 }
 
@@ -406,7 +408,7 @@ button {
   top: 0;
   z-index: var(--z-nav);
   height: var(--nav-height);
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(247, 241, 230, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -471,7 +473,7 @@ button {
   bottom: -2px;
   height: 2px;
   width: 0;
-  background: var(--color-dark);
+  background: var(--color-accent-hover);
   border-radius: 2px;
   pointer-events: none;
   opacity: 0;
@@ -504,9 +506,10 @@ button {
    FOOTER (10% Dark brand anchor: #173D35)
    -------------------------------------------------------------------------- */
 .footer {
-  background: var(--color-dark);
-  color: rgba(255, 255, 255, 0.85);
+  background: var(--color-dark-alt);
+  color: rgba(255, 253, 248, 0.85);
   padding: var(--space-16) 0 var(--space-8);
+  border-top: 1px solid rgba(213, 172, 98, 0.25);
 }
 
 .footer-grid {

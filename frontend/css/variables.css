@@ -1,64 +1,54 @@
 /* ==========================================================================
-   TRIPZEN Global Design System Tokens
-   Strict 60:30:10 Colour System · Typography · Spacing · Radii · Shadows
+   TRIPZEN Luxury Editorial Design System Tokens
+   60% Warm Ivory/Cream · 30% Deep Navy · 10% Champagne Gold
    ========================================================================== */
 
 :root {
-  /* ------------------------------------------------------------------------
-     60% – LIGHT SURFACES (Primary canvas, cards, forms, whitespace)
-     ------------------------------------------------------------------------ */
-  --color-bg: #F5F7F4;
-  --color-surface: #FFFFFF;
-  --color-surface-light: #EDF1ED;
-  --color-surface-alt: #EDF1ED;
-  --color-border: #E3EAE4;
-  --color-border-strong: #C4D4CA;
+  /* 60% – LIGHT SURFACES */
+  --color-bg: #F7F1E6;             /* Warm Ivory */
+  --color-surface: #FFFDF8;        /* Warm White */
+  --color-surface-light: #EFE4D1;  /* Soft Cream */
+  --color-surface-alt: #EFE4D1;
+  --color-border: #E4D9C6;
+  --color-border-strong: #D3C3AA;
 
-  /* ------------------------------------------------------------------------
-     30% – MID-TONE SURFACES (Secondary sections, panels, selected states)
-     ------------------------------------------------------------------------ */
-  --color-mid: #A8BDB1;
-  --color-mid-soft: #DCE6DF;
-  --color-mid-alt: #C4D4CA;
+  /* 30% – MID / DARK NAVY */
+  --color-dark: #092631;           /* Deep Navy */
+  --color-dark-alt: #071C25;       /* Midnight Navy */
+  --color-dark-hover: #0F3746;
+  --color-dark-soft: rgba(9, 38, 49, 0.08);
+  --color-mid: #B8AD9B;
+  --color-mid-soft: #EFE4D1;
+  --color-mid-alt: #DFD1BA;
 
-  /* ------------------------------------------------------------------------
-     10% – DARK ACCENT (CTAs, key headings, active nav, footer)
-     ------------------------------------------------------------------------ */
-  --color-dark: #173D35;
-  --color-dark-alt: #26332E;
-  --color-dark-hover: #245447;
-  --color-dark-soft: rgba(23, 61, 53, 0.1);
+  /* 10% – CHAMPAGNE & ANTIQUE GOLD ACCENT */
+  --color-accent: #D5AC62;         /* Champagne Gold */
+  --color-accent-hover: #B88A45;   /* Antique Gold */
+  --color-accent-soft: #F6ECD8;
 
-  /* Supporting Accent (Small highlights & featured badges ONLY) */
-  --color-accent: #D49A55;
-  --color-accent-hover: #C08642;
-  --color-accent-soft: #F7EFE2;
+  /* TEXT COLOURS */
+  --color-text: #252722;           /* Charcoal Text */
+  --color-text-secondary: #5A5952;
+  --color-text-muted: #77756E;     /* Muted Text */
+  --color-text-light: #77756E;
+  --color-text-inverse: #FFFDF8;
+  --color-white: #FFFDF8;
 
-  /* ------------------------------------------------------------------------
-     TEXT COLOURS
-     ------------------------------------------------------------------------ */
-  --color-text: #26332E;
-  --color-text-secondary: #64746B;
-  --color-text-muted: #87948C;
-  --color-text-light: #87948C;
-  --color-text-inverse: #FFFFFF;
-  --color-white: #FFFFFF;
+  /* Semantic Feedback (Harmonized with Ivory/Navy/Gold) */
+  --color-success: #092631;
+  --color-success-bg: #EFE4D1;
+  --color-success-border: #D5AC62;
+  --color-warning: #8E6324;
+  --color-warning-bg: #F6ECD8;
+  --color-warning-border: #D5AC62;
+  --color-danger: #8E3535;
+  --color-danger-bg: #F7E8E6;
+  --color-danger-border: #DEC0BC;
+  --color-info: #092631;
+  --color-info-bg: #EFE4D1;
+  --color-info-border: #D3C3AA;
 
-  /* Subtle Semantic Feedback (Harmonized with brand palette) */
-  --color-success: #173D35;
-  --color-success-bg: #DCE6DF;
-  --color-success-border: #A8BDB1;
-  --color-warning: #8C5E26;
-  --color-warning-bg: #F7EFE2;
-  --color-warning-border: #E5CFAF;
-  --color-danger: #9B3B3B;
-  --color-danger-bg: #F8ECEC;
-  --color-danger-border: #E6C7C7;
-  --color-info: #173D35;
-  --color-info-bg: #EDF1ED;
-  --color-info-border: #C4D4CA;
-
-  /* Legacy Semantic Aliases (ensures seamless compatibility across modules) */
+  /* Legacy Aliases */
   --color-primary: var(--color-dark);
   --color-primary-hover: var(--color-dark-hover);
   --color-primary-light: var(--color-mid-soft);
@@ -68,30 +58,26 @@
   --color-secondary-soft: var(--color-surface-light);
   --color-accent-light: var(--color-accent-soft);
 
-  /* ------------------------------------------------------------------------
-     TYPOGRAPHY SYSTEM (Only Outfit + Plus Jakarta Sans)
-     ------------------------------------------------------------------------ */
-  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  /* TYPOGRAPHY SYSTEM */
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  --fs-label: 0.8125rem;                             /* 13px */
-  --fs-xs: 0.75rem;                                  /* 12px */
-  --fs-sm: 0.875rem;                                 /* 14px */
-  --fs-nav: 0.90625rem;                              /* 14.5px */
-  --fs-btn: 0.9375rem;                               /* 15px */
-  --fs-base: 1rem;                                   /* 16px */
-  --fs-card-title: 1.1875rem;                        /* 19px */
-  --fs-md: 1.0625rem;                                /* 17px */
-  --fs-lg: 1.25rem;                                  /* 20px */
-  --fs-sub: clamp(1.375rem, 2vw, 1.625rem);          /* 22px–26px */
-  --fs-xl: clamp(1.375rem, 2vw, 1.625rem);           /* 22px–26px */
-  --fs-section: clamp(1.625rem, 3vw, 2.625rem);      /* 26px–42px */
-  --fs-2xl: clamp(1.625rem, 3vw, 2.25rem);
-  --fs-hero: clamp(2.125rem, 4.6vw, 3.85rem);        /* 34px–62px */
+  --fs-label: 0.75rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-nav: 0.9375rem;
+  --fs-btn: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-card-title: clamp(1.25rem, 1.6vw, 1.5rem);
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-sub: clamp(1.5rem, 2.2vw, 2rem);
+  --fs-xl: clamp(1.5rem, 2.2vw, 2rem);
+  --fs-section: clamp(2.15rem, 3.8vw, 3.35rem);
+  --fs-2xl: clamp(1.85rem, 3vw, 2.5rem);
+  --fs-hero: clamp(2.65rem, 5.8vw, 5.15rem);
 
-  /* ------------------------------------------------------------------------
-     SPACING SCALE (4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96)
-     ------------------------------------------------------------------------ */
+  /* SPACING SCALE */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -105,42 +91,32 @@
   --space-20: 80px;
   --space-24: 96px;
 
-  /* ------------------------------------------------------------------------
-     BORDER RADII
-     ------------------------------------------------------------------------ */
-  --radius-sm: 8px;
-  --radius-btn: 10px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  /* RADII (Refined editorial corners) */
+  --radius-sm: 4px;
+  --radius-btn: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-pill: 999px;
 
-  /* ------------------------------------------------------------------------
-     SUBTLE SHADOWS (Minimalist editorial elevation)
-     ------------------------------------------------------------------------ */
-  --shadow-xs: 0 1px 2px rgba(23, 61, 53, 0.04);
-  --shadow-sm: 0 2px 8px rgba(23, 61, 53, 0.05);
-  --shadow-md: 0 8px 24px rgba(23, 61, 53, 0.07);
-  --shadow-lg: 0 16px 36px rgba(23, 61, 53, 0.1);
+  /* SHADOWS */
+  --shadow-xs: 0 1px 3px rgba(9, 38, 49, 0.05);
+  --shadow-sm: 0 4px 14px rgba(9, 38, 49, 0.06);
+  --shadow-md: 0 10px 28px rgba(9, 38, 49, 0.09);
+  --shadow-lg: 0 20px 44px rgba(7, 28, 37, 0.14);
 
-  /* ------------------------------------------------------------------------
-     LAYOUT
-     ------------------------------------------------------------------------ */
+  /* LAYOUT */
   --container-max: 1240px;
-  --nav-height: 74px;
+  --nav-height: 76px;
   --page-pad-desktop: 48px;
   --page-pad-tablet: 32px;
   --page-pad-mobile: 20px;
 
-  /* ------------------------------------------------------------------------
-     TRANSITIONS (150ms–300ms subtle interactions)
-     ------------------------------------------------------------------------ */
-  --transition-fast: 160ms ease;
-  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* TRANSITIONS */
+  --transition-fast: 180ms ease;
+  --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* ------------------------------------------------------------------------
-     Z-INDEX LAYERS
-     ------------------------------------------------------------------------ */
+  /* Z-INDEX */
   --z-sticky: 100;
   --z-nav: 200;
   --z-modal: 400;

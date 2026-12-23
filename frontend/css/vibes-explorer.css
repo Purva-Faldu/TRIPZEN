@@ -58,9 +58,9 @@
   inset: 0;
   background: linear-gradient(
     95deg,
-    rgba(23, 61, 53, 0.88) 0%,
-    rgba(23, 61, 53, 0.52) 52%,
-    rgba(23, 61, 53, 0.16) 100%
+    rgba(7, 28, 37, 0.88) 0%,
+    rgba(9, 38, 49, 0.52) 52%,
+    rgba(7, 28, 37, 0.16) 100%
   );
 }
 
@@ -266,7 +266,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(23, 61, 53, 0.88) 0%, rgba(23, 61, 53, 0.12) 65%);
+  background: linear-gradient(to top, rgba(7, 28, 37, 0.88) 0%, rgba(9, 38, 49, 0.12) 65%);
 }
 
 .vibes-region-body {
