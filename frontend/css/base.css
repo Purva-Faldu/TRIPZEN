@@ -469,6 +469,22 @@ button {
   color: #FFFFFF;
 }
 
+.navbar.navbar-hero .nav-actions .btn-ghost:hover {
+  color: var(--color-dark);
+  background: var(--color-surface-light);
+}
+
+.navbar.navbar-hero .nav-actions .btn-primary {
+  background: #164A5E;
+  border-color: rgba(213, 172, 98, 0.45);
+  color: #FFFDF8;
+}
+
+.navbar.navbar-hero .nav-actions .btn-primary:hover:not(:disabled) {
+  background: #1E5D75;
+  border-color: var(--color-accent);
+}
+
 .navbar.navbar-hero .nav-links a:hover,
 .navbar.navbar-hero .nav-links a.active {
   color: var(--color-accent);
@@ -789,6 +805,22 @@ button {
 .navbar.navbar-hero .nav-actions .btn-ghost,
 .navbar.navbar-hero .nav-toggle {
   color: #FFFFFF;
+}
+
+.navbar.navbar-hero .nav-actions .btn-ghost:hover {
+  color: var(--color-dark);
+  background: var(--color-surface-light);
+}
+
+.navbar.navbar-hero .nav-actions .btn-primary {
+  background: #164A5E;
+  border-color: rgba(213, 172, 98, 0.45);
+  color: #FFFDF8;
+}
+
+.navbar.navbar-hero .nav-actions .btn-primary:hover:not(:disabled) {
+  background: #1E5D75;
+  border-color: var(--color-accent);
 }
 
 .navbar.navbar-hero .nav-links a:hover,
