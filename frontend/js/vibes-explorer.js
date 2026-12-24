@@ -156,7 +156,7 @@ export function initVibesExplorer(containerId) {
 
         <div class="vibes-region-grid">
           <button type="button" class="vibes-region-card" data-region="india">
-            <img src="./assets/images/cat-historical.jpg" alt="Explore destinations within India" loading="lazy" />
+            <img src="${escapeHtml(cat.indiaImage || cat.image)}" alt="Explore ${escapeHtml(cat.title)} within India" loading="lazy" />
             <div class="vibes-region-body">
               <span class="badge badge-gold" style="margin-bottom:8px;">Within India</span>
               <h3>Explore India</h3>
@@ -165,10 +165,10 @@ export function initVibesExplorer(containerId) {
           </button>
 
           <button type="button" class="vibes-region-card" data-region="international">
-            <img src="./assets/images/dest-interlaken.jpg" alt="Explore international destinations worldwide" loading="lazy" />
+            <img src="${escapeHtml(cat.internationalImage || './assets/images/dest-interlaken.jpg')}" alt="Explore ${escapeHtml(cat.title)} internationally" loading="lazy" />
             <div class="vibes-region-body">
               <span class="badge badge-gold" style="margin-bottom:8px;">International</span>
-              <h3>Explore the World</h3>
+              <h3>Explore International</h3>
               <p>Discover incredible ${escapeHtml(cat.title.toLowerCase())} destinations worldwide.</p>
             </div>
           </button>
@@ -227,7 +227,7 @@ export function initVibesExplorer(containerId) {
                 <div>
                   <span class="badge badge-navy" style="margin-bottom:8px;">${escapeHtml(cat.title)}</span>
                   <h3>${escapeHtml(d.name)}</h3>
-                  <div class="vibes-dest-loc">${escapeHtml(d.location)}</div>
+                  <div class="vibes-dest-loc">${escapeHtml(d.location)}${d.bestTime ? ' · Best: ' + escapeHtml(d.bestTime) : ''}</div>
                   <p class="vibes-dest-desc">${escapeHtml(d.description)}</p>
                 </div>
                 <div class="vibes-dest-foot">
