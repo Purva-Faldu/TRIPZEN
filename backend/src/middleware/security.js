@@ -20,7 +20,7 @@ function buildHelmet() {
         scriptSrc: ["'self'", "'unsafe-inline'", 'https://unpkg.com', 'https://maps.googleapis.com', 'https://cdnjs.cloudflare.com'],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://unpkg.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
-        imgSrc: ["'self'", 'data:', 'blob:', 'https://*.tile.openstreetmap.org', 'https://maps.gstatic.com', 'https://maps.googleapis.com'],
+        imgSrc: ["'self'", 'data:', 'blob:', 'https://images.unsplash.com', 'https://*.tile.openstreetmap.org', 'https://maps.gstatic.com', 'https://maps.googleapis.com'],
         connectSrc: ["'self'", 'https://maps.googleapis.com'],
         frameAncestors: ["'none'"],
         objectSrc: ["'none'"],
