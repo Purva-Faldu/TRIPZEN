@@ -1,3 +1,4 @@
+import './data/vibes-data.js';
 import { api } from './api.js';
 import { renderNavbar, renderFooter, getCurrentUser, clearUserCache } from './components.js';
 import { escapeHtml, formatINR, formatLabel, showToast } from './utils.js';
@@ -43,8 +44,38 @@ const state = {
   travelStyles: ['relaxed'],
 };
 
+function mergeVibesDestinations(baseList) {
+  const vibes = Array.isArray(window.VIBES_CATEGORIES) ? window.VIBES_CATEGORIES : [];
+  const merged = [...baseList];
+  const seen = new Set(merged.map((d) => d.slug || d.id || d.name));
+  for (const cat of vibes) {
+    for (const scope of ['india', 'international']) {
+      const items = cat.destinations?.[scope] || [];
+      for (const item of items) {
+        const key = item.slug || item.id || item.name;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        merged.push({
+          id: item.id || key,
+          slug: item.slug || key,
+          name: item.name,
+          scope,
+          stateOrRegion: item.state || item.location || '',
+          state: item.state || '',
+          location: item.location || '',
+          country: item.country || (scope === 'india' ? 'India' : ''),
+          categories: [cat.id],
+          imageUrl: item.image || '',
+          description: item.description || '',
+        });
+      }
+    }
+  }
+  return merged;
+}
+
 let categories = LOCAL_CATEGORIES;
-let destinations = LOCAL_DESTINATIONS;
+let destinations = mergeVibesDestinations(LOCAL_DESTINATIONS);
 
 async function init() {
   renderNavbar('planner', '../');
@@ -56,7 +87,7 @@ async function init() {
       api.get('/destinations?limit=200'),
     ]);
     if (cRes.status === 'fulfilled' && cRes.value?.data?.length) categories = cRes.value.data;
-    if (dRes.status === 'fulfilled' && dRes.value?.data?.items?.length) destinations = dRes.value.data.items;
+    if (dRes.status === 'fulfilled' && dRes.value?.data?.items?.length) destinations = mergeVibesDestinations(dRes.value.data.items);
   } catch (_) {}
 
   // Restore non-sensitive 10-stage planner draft if present (e.g., after refresh)
