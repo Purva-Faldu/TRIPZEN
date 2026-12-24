@@ -93,8 +93,8 @@ export const VIBE_CATEGORIES = [
     subtitle: 'Golden Dunes & Camps',
     description: 'Warm sunset ridges, starlit desert camps and vibrant sandstone towns.',
     image: './assets/images/cat-deserts.jpg',
-    indiaImage: 'https://images.unsplash.com/photo-1542359649-31e03cd4d909?auto=format&fit=crop&w=1200&q=80',
-    internationalImage: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80',
+    indiaImage: './assets/images/desert-india.jpg',
+    internationalImage: './assets/images/desert-international.jpg',
     destinations: {
       india: [
         { slug: 'jaisalmer', name: 'Jaisalmer', location: 'Rajasthan, India', bestTime: 'Oct – Feb', budget: 1600, image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80', description: 'Golden sandstone living fort, serene desert dunes and starlit camp nights.' },
