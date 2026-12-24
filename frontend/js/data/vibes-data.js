@@ -275,7 +275,7 @@ export const VIBE_CATEGORIES = [
     description: 'Royal sandstone fortresses, palace courtyards and centuries of living architecture.',
     image: './assets/images/cat-historical.jpg',
     indiaImage: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80',
-    internationalImage: 'https://images.unsplash.com/photo-1552832230-cb7a11ddba58?auto=format&fit=crop&w=1200&q=80',
+    internationalImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg',
     destinations: {
       india: [
         {
