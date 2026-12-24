@@ -51,7 +51,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
       <ul class="nav-links nav-group-left" id="navLinks">
         <li><a href="${p}index.html" data-nav="home">Home</a></li>
         <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
-        <li><a href="${p}pages/destinations.html" data-nav="destinations">Explore Destinations</a></li>
+        <li><a href="${p}index.html#categories" data-nav="destinations">Explore Destinations</a></li>
       </ul>
 
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
@@ -82,7 +82,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
 
       <ul class="nav-links" id="navLinks">
         <li><a href="${p}index.html" data-nav="home">Home</a></li>
-        <li><a href="${p}pages/destinations.html" data-nav="destinations">Explore Destinations</a></li>
+        <li><a href="${p}index.html#categories" data-nav="destinations">Explore Destinations</a></li>
         <li><a href="${p}index.html#how-it-works" data-nav="how-it-works">How It Works</a></li>
         <li><a href="${p}index.html#features" data-nav="features">Features</a></li>
         <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
@@ -157,6 +157,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
   if (activeKey === 'home') {
     const hashToKey = {
       '#how-it-works': 'how-it-works',
+      '#categories': 'destinations',
       '#features': 'features',
       '#about': 'about',
     };
@@ -185,6 +186,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     const sectionEntries = [
       { id: 'about', key: 'about' },
       { id: 'how-it-works', key: 'how-it-works' },
+      { id: 'categories', key: 'destinations' },
       { id: 'features', key: 'features' },
     ]
       .map((s) => ({ ...s, el: document.getElementById(s.id) }))

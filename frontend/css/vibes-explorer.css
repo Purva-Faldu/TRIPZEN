@@ -3,6 +3,10 @@
    Strict 60:30:10 Sage / Forest / Gold Design System
    ========================================================================== */
 
+#categories {
+  scroll-margin-top: calc(var(--nav-height) + 12px);
+}
+
 .vibes-explorer {
   position: relative;
 }
