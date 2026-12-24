@@ -365,8 +365,55 @@ export const VIBE_CATEGORIES = [
     internationalImage: './assets/images/desert-international.jpg',
     destinations: {
       india: [
-        { slug: 'jaisalmer', name: 'Jaisalmer', location: 'Rajasthan, India', bestTime: 'Oct – Feb', budget: 1600, image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80', description: 'Golden sandstone living fort, serene desert dunes and starlit camp nights.' },
-        { slug: 'jaipur', name: 'Jaipur & Amber', location: 'Rajasthan, India', bestTime: 'Oct – Mar', budget: 1500, image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80', description: 'Aravalli desert-edge forts, stepwells and royal Rajasthani hospitality.' },
+        {
+          id: 'thar-desert', slug: 'thar-desert', name: 'Thar Desert', category: 'deserts', country: 'India', state: 'Rajasthan', location: 'Jaisalmer, Rajasthan',
+          bestTime: 'Oct – Feb', budget: 1600,
+          image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Thar_desert_Rajasthan_India.jpg/1280px-Thar_desert_Rajasthan_India.jpg',
+          imageSource: 'Wikimedia Commons', imageAttribution: 'Wikimedia Commons', imageVerified: true,
+          description: 'Vast golden sand dunes of western Rajasthan, offering camel trails, desert camps, and starry skies.',
+        },
+        {
+          id: 'white-rann-of-kutch', slug: 'white-rann-of-kutch', name: 'White Rann of Kutch', category: 'deserts', country: 'India', state: 'Gujarat', location: 'Kutch, Gujarat',
+          bestTime: 'Nov – Feb', budget: 2100,
+          image: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Rann_of_Kutch_-_White_Desert.jpg',
+          imageSource: 'Wikimedia Commons', imageAttribution: 'Wikimedia Commons', imageVerified: true,
+          description: 'Expansive seasonal white salt marsh desert in Kutch, famous for moonlit salt flats and Rann Utsav.',
+        },
+        {
+          id: 'sam-sand-dunes', slug: 'sam-sand-dunes', name: 'Sam Sand Dunes', category: 'deserts', country: 'India', state: 'Rajasthan', location: 'Jaisalmer, Rajasthan',
+          bestTime: 'Oct – Feb', budget: 1700,
+          image: './assets/images/desert-india.jpg',
+          imageSource: 'TRIPZEN Local Asset (Pending exact Sam Sand Dunes Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          description: 'Iconic sweeping sand dunes 40 km west of Jaisalmer, popular for sunset views and Rajasthani folk evenings.',
+        },
+        {
+          id: 'khuri-sand-dunes', slug: 'khuri-sand-dunes', name: 'Khuri Sand Dunes', category: 'deserts', country: 'India', state: 'Rajasthan', location: 'Jaisalmer, Rajasthan',
+          bestTime: 'Oct – Feb', budget: 1450,
+          image: './assets/images/cat-deserts.jpg',
+          imageSource: 'TRIPZEN Local Asset (Pending exact Khuri Sand Dunes Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          description: 'Quieter village dunes south of Jaisalmer known for serene mud-hut stays and uncrowded desert horizons.',
+        },
+        {
+          id: 'bikaner-desert', slug: 'bikaner-desert', name: 'Bikaner Desert', category: 'deserts', country: 'India', state: 'Rajasthan', location: 'Bikaner, Rajasthan',
+          bestTime: 'Oct – Mar', budget: 1500,
+          image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Laxmi_Niwas_Palace%2C_Bikaner%2C_Rajasthan.jpg/1280px-The_Laxmi_Niwas_Palace%2C_Bikaner%2C_Rajasthan.jpg',
+          imageSource: 'Wikimedia Commons', imageAttribution: 'Wikimedia Commons', imageVerified: true,
+          description: 'Northern Thar desert hub combining arid dune landscapes with sandstone palaces and camel research heritage.',
+        },
+        {
+          id: 'osian-sand-dunes', slug: 'osian-sand-dunes', name: 'Osian Sand Dunes', category: 'deserts', country: 'India', state: 'Rajasthan', location: 'Osian, Jodhpur, Rajasthan',
+          bestTime: 'Oct – Mar', budget: 1550,
+          image: 'https://upload.wikimedia.org/wikipedia/commons/e/e6/Osiyan1_photo_wiki.jpg',
+          imageSource: 'Wikimedia Commons', imageAttribution: 'Wikimedia Commons', imageVerified: true,
+          description: 'Ancient oasis town near Jodhpur surrounded by golden dunes and sculpted 8th–11th century temples.',
+        },
+        {
+          id: 'little-rann-of-kutch', slug: 'little-rann-of-kutch', name: 'Little Rann of Kutch', category: 'deserts', country: 'India', state: 'Gujarat', location: 'Kutch, Gujarat',
+          bestTime: 'Nov – Feb', budget: 1850,
+          image: './assets/images/desert-india.jpg',
+          imageSource: 'TRIPZEN Local Asset (Pending exact Little Rann landscape Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          description: 'Unique saline desert and seasonal wetland sanctuary home to the Indian wild ass and migratory birds.',
+        },
       ],
       international: [
         { slug: 'dubai', name: 'Dubai Desert & Skyline', location: 'Dubai, UAE', bestTime: 'Nov – Mar', budget: 5600, image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80', description: 'Lahbab golden dune safaris paired with futuristic waterfront architecture.' },
