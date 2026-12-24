@@ -53,7 +53,7 @@ async function init() {
   try {
     const [cRes, dRes] = await Promise.allSettled([
       api.get('/categories'),
-      api.get('/destinations?limit=50'),
+      api.get('/destinations?limit=200'),
     ]);
     if (cRes.status === 'fulfilled' && cRes.value?.data?.length) categories = cRes.value.data;
     if (dRes.status === 'fulfilled' && dRes.value?.data?.items?.length) destinations = dRes.value.data.items;
@@ -138,15 +138,22 @@ function renderCategoryCards() {
 
 function renderDestinationSuggestions() {
   const host = document.getElementById('destSuggestGrid');
-  const q = (document.getElementById('destSearchInput')?.value || '').toLowerCase();
+  const q = (document.getElementById('destSearchInput')?.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const seen = new Set();
   const list = destinations.filter((d) => {
     if (d.scope !== state.destinationScope) return false;
-    if (!q) return true;
-    return (
-      d.name.toLowerCase().includes(q) ||
-      d.stateOrRegion.toLowerCase().includes(q) ||
-      d.country.toLowerCase().includes(q)
-    );
+    const key = d.slug || d.id || d.name;
+    if (seen.has(key)) return false;
+    if (!q) {
+      seen.add(key);
+      return true;
+    }
+    const fields = [d.name, d.stateOrRegion, d.state, d.city, d.district, d.location, d.country]
+      .filter(Boolean)
+      .map((val) => String(val).toLowerCase().replace(/\s+/g, ' '));
+    const matches = fields.some((f) => f.includes(q));
+    if (matches) seen.add(key);
+    return matches;
   });
 
   if (!list.length) {
