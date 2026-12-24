@@ -76,6 +76,10 @@ async function init() {
     if (matched) {
       state.destinationScope = matched.scope;
       if (matched.categories?.length) state.categories = [matched.categories[0]];
+    } else {
+      state.destinationQuery = formatLabel(state.destinationSlug);
+      const searchEl = document.getElementById('destSearchInput');
+      if (searchEl) searchEl.value = state.destinationQuery;
     }
   }
 
