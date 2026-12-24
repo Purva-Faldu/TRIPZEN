@@ -187,13 +187,8 @@ export const VIBE_CATEGORIES = [
     subtitle: 'Global Horizons',
     description: 'Curated international cities, tropical islands and iconic alpine landscapes.',
     image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80',
-    indiaImage: 'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80',
     internationalImage: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&q=80',
     destinations: {
-      india: [
-        { slug: 'andaman', name: 'Andaman Islands', location: 'India', bestTime: 'Nov – Apr', budget: 3200, image: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1200&q=80', description: 'Tropical island feel within India with coral reefs and serene beaches.' },
-        { slug: 'goa', name: 'Goa', location: 'India', bestTime: 'Nov – Feb', budget: 1900, image: 'https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=80', description: 'Coastal heritage, palm-fringed coves and relaxed international-style cafes.' },
-      ],
       international: [
         { slug: 'bali', name: 'Bali', location: 'Indonesia', bestTime: 'Apr – Oct', budget: 3600, image: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80', description: 'Emerald rice terraces, cliffside temples, island coves and wellness retreats.' },
         { slug: 'dubai', name: 'Dubai', location: 'United Arab Emirates', bestTime: 'Nov – Mar', budget: 5600, image: 'https://images.unsplash.com/photo-1546412414-e1885259563a?auto=format&fit=crop&w=1200&q=80', description: 'Futuristic skyline, desert safaris, waterfront souks and world-class dining.' },

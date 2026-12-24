@@ -147,6 +147,10 @@ export function initVibesExplorer(containerId) {
 
   function renderRegionStage() {
     const cat = VIBE_CATEGORIES[state.catIndex];
+    const hasIndia = Array.isArray(cat.destinations?.india) && cat.destinations.india.length > 0;
+    const hasIntl = Array.isArray(cat.destinations?.international) && cat.destinations.international.length > 0;
+    const singleColStyle = !(hasIndia && hasIntl) ? ' style="grid-template-columns:minmax(280px,560px);justify-content:center;"' : '';
+
     host.innerHTML = `
       <div class="vibes-stage">
         <div class="vibes-topbar">
@@ -154,7 +158,8 @@ export function initVibesExplorer(containerId) {
           <span class="badge badge-emerald">Selected Vibe: ${escapeHtml(cat.title)}</span>
         </div>
 
-        <div class="vibes-region-grid">
+        <div class="vibes-region-grid"${singleColStyle}>
+          ${hasIndia ? `
           <button type="button" class="vibes-region-card" data-region="india">
             <img src="${escapeHtml(cat.indiaImage || cat.image)}" alt="Explore ${escapeHtml(cat.title)} within India" loading="lazy" />
             <div class="vibes-region-body">
@@ -163,7 +168,9 @@ export function initVibesExplorer(containerId) {
               <p>Discover beautiful ${escapeHtml(cat.title.toLowerCase())} destinations across India.</p>
             </div>
           </button>
+          ` : ''}
 
+          ${hasIntl ? `
           <button type="button" class="vibes-region-card" data-region="international">
             <img src="${escapeHtml(cat.internationalImage || './assets/images/dest-interlaken.jpg')}" alt="Explore ${escapeHtml(cat.title)} internationally" loading="lazy" />
             <div class="vibes-region-body">
@@ -172,6 +179,7 @@ export function initVibesExplorer(containerId) {
               <p>Discover incredible ${escapeHtml(cat.title.toLowerCase())} destinations worldwide.</p>
             </div>
           </button>
+          ` : ''}
         </div>
       </div>
     `;
