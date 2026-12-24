@@ -208,7 +208,7 @@ export const VIBE_CATEGORIES = [
         {
           id: 'gir-forest', slug: 'gir-forest', name: 'Gir Forest', category: 'forests', country: 'India', state: 'Gujarat', location: 'Sasan Gir, Junagadh, Gujarat',
           bestTime: 'Dec – Mar', budget: 1700,
-          image: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Gir_lion-Gir_forest%2Cjunagadh%2Cgujarat%2Cindia.jpeg',
+          image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Lions.Gir5_%28cropped%29.jpg/1280px-Lions.Gir5_%28cropped%29.jpg',
           imageSource: 'Wikimedia Commons', imageAttribution: 'Wikimedia Commons', imageVerified: true,
           description: 'Dry deciduous teak forest and rocky riverbeds of Saurashtra, famed as the last home of Asiatic lions.',
         },
