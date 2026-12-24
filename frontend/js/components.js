@@ -52,7 +52,6 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
         <li><a href="${p}index.html" data-nav="home">Home</a></li>
         <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
         <li><a href="${p}pages/destinations.html" data-nav="destinations">Explore Destinations</a></li>
-        <li aria-hidden="true"><span class="nav-indicator" id="navIndicator"></span></li>
       </ul>
 
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
@@ -87,7 +86,6 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
         <li><a href="${p}index.html#how-it-works" data-nav="how-it-works">How It Works</a></li>
         <li><a href="${p}index.html#features" data-nav="features">Features</a></li>
         <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
-        <li aria-hidden="true"><span class="nav-indicator" id="navIndicator"></span></li>
       </ul>
 
       <div class="nav-actions" id="navActions">
@@ -114,20 +112,6 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  const indicator = host.querySelector('#navIndicator');
-
-  const positionIndicator = () => {
-    if (!indicator) return;
-    const activeLink = host.querySelector('.nav-links a.active');
-    if (!activeLink || activeLink.offsetWidth === 0) {
-      indicator.classList.remove('ready');
-      return;
-    }
-    indicator.style.width = `${activeLink.offsetWidth}px`;
-    indicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
-    indicator.classList.add('ready');
-  };
-
   const setActiveNav = (key) => {
     if (!key || activeNavKey === key) return;
     activeNavKey = key;
@@ -140,13 +124,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
         link.removeAttribute('aria-current');
       }
     });
-    requestAnimationFrame(positionIndicator);
   };
-
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(positionIndicator);
-  }
-  window.addEventListener('resize', positionIndicator, { passive: true });
 
   const lockScrollDetection = (ms = 1400) => {
     isProgrammaticScroll = true;
