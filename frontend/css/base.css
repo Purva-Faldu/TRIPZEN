@@ -497,6 +497,35 @@ button {
   background: var(--color-accent);
 }
 
+.brand-logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.navbar.navbar-hero .brand-logo-light-bg {
+  display: none;
+}
+
+.navbar.navbar-hero.nav-scrolled .brand-logo-dark-bg {
+  display: none;
+}
+
+.navbar.navbar-hero.nav-scrolled .brand-logo-light-bg {
+  display: block;
+}
+
+.dark-section .brand-logo-light-bg,
+[data-theme="dark"] .brand-logo-light-bg {
+  display: none;
+}
+
+.dark-section .brand-logo-dark-bg,
+[data-theme="dark"] .brand-logo-dark-bg {
+  display: block;
+}
+
 .nav-inner-centered {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -835,6 +864,35 @@ button {
 
 .navbar.navbar-hero .nav-indicator {
   background: var(--color-accent);
+}
+
+.brand-logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.navbar.navbar-hero .brand-logo-light-bg {
+  display: none;
+}
+
+.navbar.navbar-hero.nav-scrolled .brand-logo-dark-bg {
+  display: none;
+}
+
+.navbar.navbar-hero.nav-scrolled .brand-logo-light-bg {
+  display: block;
+}
+
+.dark-section .brand-logo-light-bg,
+[data-theme="dark"] .brand-logo-light-bg {
+  display: none;
+}
+
+.dark-section .brand-logo-dark-bg,
+[data-theme="dark"] .brand-logo-dark-bg {
+  display: block;
 }
 
 .nav-inner-centered {
