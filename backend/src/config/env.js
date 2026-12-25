@@ -22,6 +22,9 @@ const env = {
   trustProxy: Number(process.env.TRUST_PROXY || 1),
   dataStore: (process.env.DATA_STORE || 'postgres').toLowerCase(),
 
+  // MongoDB
+  mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/tripzen',
+
   // PostgreSQL
   databaseUrl: process.env.DATABASE_URL || '',
   pgHost: process.env.PG_HOST || 'localhost',
