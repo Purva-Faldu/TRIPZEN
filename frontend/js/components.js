@@ -47,23 +47,20 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
   host.className = isHeroHome ? 'navbar navbar-hero' : 'navbar';
   host.innerHTML = isHeroHome
     ? `
-    <div class="container nav-inner-centered" style="display:flex;align-items:center;justify-content:space-between;gap:1.5rem;">
-      <div style="display:flex;align-items:center;gap:2rem;">
-        <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
-          <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" style="height:56px;width:auto;display:block;object-fit:contain;" />
-        </a>
-        <ul class="nav-links nav-group-left" id="navLinks">
-          <li><a href="${p}index.html" data-nav="home">Home</a></li>
-          <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
-          <li><a href="${p}index.html#categories" data-nav="destinations">Explore Destinations</a></li>
-        </ul>
-      </div>
+    <div class="container nav-inner-centered" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;">
+      <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home" style="justify-self:start;">
+        <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" style="height:56px;width:auto;display:block;object-fit:contain;" />
+      </a>
 
-      <div class="nav-group-right">
-        <ul class="nav-links">
-          <li><a href="${p}index.html#how-it-works" data-nav="how-it-works">How It Works</a></li>
-          <li><a href="${p}index.html#features" data-nav="features">Features</a></li>
-        </ul>
+      <ul class="nav-links" id="navLinks" style="justify-self:center;display:flex;align-items:center;gap:1.5rem;">
+        <li><a href="${p}index.html" data-nav="home">Home</a></li>
+        <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
+        <li><a href="${p}index.html#categories" data-nav="destinations">Explore Destinations</a></li>
+        <li><a href="${p}index.html#how-it-works" data-nav="how-it-works">How It Works</a></li>
+        <li><a href="${p}index.html#features" data-nav="features">Features</a></li>
+      </ul>
+
+      <div class="nav-group-right" style="justify-self:end;">
         <div class="nav-actions" id="navActions">
           ${renderAuthSlot(currentUserCache || null)}
         </div>
