@@ -55,7 +55,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
       </ul>
 
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
-        <span class="brand-mark">${getSvgIcon('compass', 20)}</span>
+        <span class="brand-mark" style="padding:0;overflow:hidden;"><img src="${p}assets/images/tripzen-icon.png" alt="TRIPZEN" style="width:100%;height:100%;object-fit:cover;display:block;" /></span>
         <span>TRIPZEN<span class="accent-dot">.</span></span>
       </a>
 
@@ -76,7 +76,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     : `
     <div class="container nav-inner">
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
-        <span class="brand-mark">${getSvgIcon('compass', 20)}</span>
+        <span class="brand-mark" style="padding:0;overflow:hidden;"><img src="${p}assets/images/tripzen-icon.png" alt="TRIPZEN" style="width:100%;height:100%;object-fit:cover;display:block;" /></span>
         <span>TRIPZEN<span class="accent-dot">.</span></span>
       </a>
 
@@ -242,7 +242,7 @@ export function renderFooter(basePrefix = '') {
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="${p}index.html" class="brand-logo">
-            <span class="brand-mark">${getSvgIcon('compass', 20)}</span>
+            <span class="brand-mark" style="padding:0;overflow:hidden;"><img src="${p}assets/images/tripzen-icon.png" alt="TRIPZEN" style="width:100%;height:100%;object-fit:cover;display:block;" /></span>
             <span>TRIPZEN<span class="accent-dot">.</span></span>
           </a>
           <p>Your Journey. Your Budget. Your Perfect Plan. Smart, calm, budget-aware travel planning built for real travellers across India and abroad.</p>
