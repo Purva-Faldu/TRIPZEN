@@ -120,4 +120,57 @@ function bindFaq() {
   });
 }
 
+function initHeroSlideshow() {
+  const heroBg = document.querySelector('.hero-bg');
+  if (!heroBg || !heroBg.parentElement) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const slides = [
+    './assets/images/cat-beaches.jpg',
+    './assets/images/cat-mountains.jpg',
+    './assets/images/cat-forests.jpg',
+    './assets/images/cat-historical.jpg',
+    './assets/images/cat-deserts.jpg',
+    './assets/images/cat-adventure.jpg',
+    './assets/images/cat-spiritual.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Lions.Gir5_%28cropped%29.jpg/1280px-Lions.Gir5_%28cropped%29.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dal_Lake_Hazratbal_Srinagar.jpg/1280px-Dal_Lake_Hazratbal_Srinagar.jpg',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg',
+  ];
+
+  const nextLayer = document.createElement('div');
+  nextLayer.className = 'hero-bg-next';
+  nextLayer.setAttribute('aria-hidden', 'true');
+  heroBg.insertAdjacentElement('afterend', nextLayer);
+
+  let index = 0;
+  let timerId = null;
+
+  const preload = (src) => {
+    const img = new Image();
+    img.src = src;
+  };
+  preload(slides[0]);
+
+  const advance = () => {
+    const nextUrl = slides[index];
+    index = (index + 1) % slides.length;
+    preload(slides[index]);
+
+    nextLayer.style.backgroundImage = `url('${nextUrl}')`;
+    nextLayer.style.opacity = '1';
+
+    setTimeout(() => {
+      heroBg.style.backgroundImage = `url('${nextUrl}')`;
+      nextLayer.style.opacity = '0';
+    }, 820);
+  };
+
+  timerId = setInterval(advance, 3000);
+  window.addEventListener('pagehide', () => {
+    if (timerId) clearInterval(timerId);
+  }, { once: true });
+}
+
+initHeroSlideshow();
 init();
