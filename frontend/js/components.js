@@ -55,7 +55,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
       </ul>
 
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
-        <img src="${p}assets/images/tripzen-logo.png" alt="TRIPZEN" style="height:42px;width:auto;display:block;object-fit:contain;" />
+        <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" style="height:42px;width:auto;display:block;object-fit:contain;" />
       </a>
 
       <div class="nav-group-right">
@@ -75,7 +75,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     : `
     <div class="container nav-inner">
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
-        <img src="${p}assets/images/tripzen-logo.png" alt="TRIPZEN" style="height:42px;width:auto;display:block;object-fit:contain;" />
+        <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" style="height:42px;width:auto;display:block;object-fit:contain;" />
       </a>
 
       <ul class="nav-links" id="navLinks">
