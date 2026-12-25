@@ -365,6 +365,7 @@
 }
 
 #how-it-works .eyebrow-light {
+  background: transparent;
   color: var(--color-accent);
   border-bottom-color: var(--color-accent);
 }
