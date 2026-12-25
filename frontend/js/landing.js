@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { renderNavbar, renderFooter } from './components.js';
+import { renderNavbar, renderFooter, getCurrentUser } from './components.js';
 import { escapeHtml, formatINR } from './utils.js';
 import { LOCAL_DESTINATIONS, DEMO_REVIEWS } from './data/catalog-data.js';
 import { initVibesExplorer } from './vibes-explorer.js';
@@ -19,6 +19,10 @@ async function init() {
   renderNavbar('home', '');
   renderFooter('');
   initVibesExplorer('vibesExplorer');
+
+  const user = await getCurrentUser();
+  const destSection = document.getElementById('destinations');
+  if (destSection) destSection.style.display = user ? '' : 'none';
 
   let destinations = LOCAL_DESTINATIONS.filter((d) => d.isFeatured);
   let reviews = DEMO_REVIEWS;
