@@ -486,8 +486,11 @@ button {
 }
 
 .navbar.navbar-hero .nav-links a:hover,
-.navbar.navbar-hero .nav-links a.active {
+.navbar.navbar-hero .nav-links a.active,
+.navbar.navbar-hero .nav-links a:hover,
+.navbar.navbar-hero .nav-links a:focus {
   color: var(--color-accent);
+  background: transparent;
 }
 
 .navbar.navbar-hero .nav-indicator {
@@ -823,8 +826,11 @@ button {
 }
 
 .navbar.navbar-hero .nav-links a:hover,
-.navbar.navbar-hero .nav-links a.active {
+.navbar.navbar-hero .nav-links a.active,
+.navbar.navbar-hero .nav-links a:hover,
+.navbar.navbar-hero .nav-links a:focus {
   color: var(--color-accent);
+  background: transparent;
 }
 
 .navbar.navbar-hero .nav-indicator {
