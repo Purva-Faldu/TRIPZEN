@@ -364,8 +364,15 @@
 }
 
 @media (max-width: 720px) {
-  .wizard-shell { padding: var(--space-5); }
+  .wizard-shell { padding: var(--space-5); max-width: 100%; }
   .two-col, .three-col, .review-grid { grid-template-columns: 1fr; }
+  .two-col > *, .three-col > *, .review-grid > * { min-width: 0; }
   .wizard-nav { flex-wrap: wrap; }
   .wizard-nav #stepHintText { order: 3; width: 100%; text-align: center; }
+  .counter-btn { min-width: 44px; min-height: 44px; }
+}
+
+@media (max-width: 430px) {
+  .wizard-shell { padding: var(--space-4); }
+  .wizard-nav .btn { flex: 1 1 auto; min-height: 44px; }
 }

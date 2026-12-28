@@ -96,7 +96,13 @@
 }
 
 @media (max-width: 820px) {
-  .auth-shell { grid-template-columns: 1fr; }
+  .auth-shell { grid-template-columns: 1fr; max-width: 100%; }
   .auth-visual { min-height: 220px; padding: var(--space-6); }
-  .auth-form-pane { padding: var(--space-6); }
+  .auth-form-pane { padding: var(--space-6); min-width: 0; }
+}
+
+@media (max-width: 480px) {
+  .auth-form-pane { padding: var(--space-5) var(--space-4); }
+  .auth-form-pane input,
+  .auth-form-pane button { min-height: 44px; font-size: 16px; }
 }

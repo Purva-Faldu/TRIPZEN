@@ -98,7 +98,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
         ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
       </a>
 
-      <ul class="nav-links" id="navLinks" style="justify-self:center;display:flex;align-items:center;gap:1.5rem;">
+      <ul class="nav-links" id="navLinks" style="justify-self:center;gap:1.5rem;">
         <li><a href="${p}index.html" data-nav="home">Home</a></li>
         <li><a href="${p}index.html#about" data-nav="about">About Us</a></li>
         <li><a href="${p}index.html#categories" data-nav="destinations">Explore Destinations</a></li>
@@ -148,10 +148,23 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     window.addEventListener('scroll', syncHeroScroll, { passive: true });
   }
 
+  const closeMobileMenu = () => {
+    if (host.classList.contains('menu-open')) {
+      host.classList.remove('menu-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  };
+
   const toggle = host.querySelector('#navToggle');
   toggle?.addEventListener('click', () => {
     const isOpen = host.classList.toggle('menu-open');
     toggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMobileMenu();
   });
 
   const setActiveNav = (key) => {
@@ -184,10 +197,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     link.addEventListener('click', () => {
       lockScrollDetection(750);
       setActiveNav(link.dataset.nav);
-      if (host.classList.contains('menu-open')) {
-        host.classList.remove('menu-open');
-        toggle?.setAttribute('aria-expanded', 'false');
-      }
+      closeMobileMenu();
     });
   });
 
