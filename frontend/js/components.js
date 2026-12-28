@@ -170,6 +170,15 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     if (e.key === 'Escape') closeMobileMenu();
   });
 
+  document.addEventListener('click', (e) => {
+    if (
+      host.classList.contains('menu-open') &&
+      !e.target.closest('.nav-links, .nav-actions, #navToggle')
+    ) {
+      closeMobileMenu();
+    }
+  });
+
   const setActiveNav = (key) => {
     if (!key || activeNavKey === key) return;
     activeNavKey = key;
