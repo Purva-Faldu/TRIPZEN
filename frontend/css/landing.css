@@ -231,8 +231,9 @@
   .hero-cards-fan {
     justify-content: flex-start;
     overflow-x: auto;
-    padding: var(--space-4) var(--space-2);
+    padding: var(--space-4) var(--page-pad-mobile);
     gap: 12px;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -240,10 +241,20 @@
     display: none;
   }
   .hero-fan-card {
-    width: 175px;
-    height: 230px;
+    flex: 0 0 165px;
+    width: 165px;
+    height: 220px;
     margin: 0;
     transform: none !important;
+    scroll-snap-align: start;
+    border: 1px solid rgba(255, 253, 248, 0.28);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .slow-banner {
+    height: 240px;
+    border-radius: 14px;
+    border: 1px solid rgba(213, 172, 98, 0.28);
   }
 }
 
@@ -936,6 +947,32 @@
   .hero { min-height: auto; padding: calc(var(--nav-height) + var(--space-8)) 0 var(--space-10); }
   .hero-cta .btn { width: 100%; }
   .hero-stats { gap: var(--space-6); }
-  .cta-band { padding: var(--space-12) var(--space-6); }
+  .intro-visual img {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+  }
+  .intro-float-card {
+    position: static;
+    margin-top: var(--space-4);
+    max-width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .step-card,
+  .cat-card,
+  .why-card,
+  .dest-card,
+  .testimonial-card,
+  .feature-row,
+  .intro-point {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  .cat-card,
+  .dest-img-wrap {
+    border-radius: var(--radius-lg);
+  }
+  .cta-band { padding: var(--space-12) var(--space-6); border-radius: var(--radius-lg); }
   .budget-preview-card { padding: var(--space-6); }
 }

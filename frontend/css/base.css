@@ -58,6 +58,11 @@ button {
   background: none;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 /* Visible accessible focus states */
 :focus-visible {
   outline: 2px solid var(--color-dark);
@@ -894,17 +899,30 @@ button {
   .navbar.menu-open .nav-links {
     display: flex;
     flex-direction: column;
-    position: absolute;
+    justify-content: center;
+    position: fixed;
     top: var(--nav-height);
     left: 0;
     right: 0;
+    height: 248px;
+    box-sizing: border-box;
     background: var(--color-surface-light);
-    padding: var(--space-4) var(--page-pad-tablet);
+    padding: 16px var(--page-pad-tablet);
     border-bottom: 1px solid var(--color-border);
-    box-shadow: var(--shadow-md);
-    gap: 14px;
+    gap: 6px;
     align-items: flex-start;
     z-index: 999;
+  }
+
+  .navbar.menu-open .nav-links li {
+    width: 100%;
+  }
+
+  .navbar.menu-open .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 8px 4px;
+    font-size: 1rem;
   }
 
   .navbar.navbar-hero.menu-open .nav-links,
@@ -918,21 +936,33 @@ button {
     color: #FFFFFF;
   }
 
+  .navbar.navbar-hero.menu-open .nav-actions .btn-ghost {
+    border: 1px solid rgba(255, 253, 248, 0.3);
+  }
+
   .nav-indicator { display: none; }
 
   .navbar.menu-open .nav-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    position: absolute;
-    top: calc(var(--nav-height) + 228px);
+    flex-direction: row;
+    gap: 12px;
+    position: fixed;
+    top: calc(var(--nav-height) + 248px);
     left: 0;
     right: 0;
+    box-sizing: border-box;
     background: var(--color-surface-light);
-    padding: var(--space-4) var(--page-pad-tablet);
+    padding: 14px var(--page-pad-tablet) 18px;
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
     z-index: 998;
+  }
+
+  .navbar.menu-open .nav-actions .btn {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+    min-height: 44px;
   }
 
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -947,5 +977,10 @@ button {
   .navbar.menu-open .nav-links,
   .navbar.menu-open .nav-actions {
     padding-inline: var(--page-pad-mobile);
+  }
+  .card,
+  .card-surface {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
   }
 }
