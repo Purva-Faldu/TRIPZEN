@@ -233,6 +233,11 @@
     overflow-x: auto;
     padding: var(--space-4) var(--space-2);
     gap: 12px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hero-cards-fan::-webkit-scrollbar {
+    display: none;
   }
   .hero-fan-card {
     width: 175px;
@@ -928,7 +933,7 @@
   .steps-grid, .category-grid, .why-grid, .dest-grid, .testimonial-grid, .features-split {
     grid-template-columns: 1fr;
   }
-  .hero { min-height: auto; padding: var(--space-12) 0; }
+  .hero { min-height: auto; padding: calc(var(--nav-height) + var(--space-8)) 0 var(--space-10); }
   .hero-cta .btn { width: 100%; }
   .hero-stats { gap: var(--space-6); }
   .cta-band { padding: var(--space-12) var(--space-6); }
