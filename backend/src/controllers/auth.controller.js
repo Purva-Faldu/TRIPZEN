@@ -36,6 +36,27 @@ const refresh = asyncHandler(async (req, res) => {
   res.json({ success: true, data: { user, csrfToken } });
 });
 
+const session = asyncHandler(async (req, res) => {
+  if (!req.user?.id) {
+    return res.json({
+      success: true,
+      data: { authenticated: false, user: null, profile: null },
+    });
+  }
+  const user = await userModel.findById(req.user.id);
+  if (!user) {
+    return res.json({
+      success: true,
+      data: { authenticated: false, user: null, profile: null },
+    });
+  }
+  const profile = await userModel.getProfile(req.user.id);
+  return res.json({
+    success: true,
+    data: { authenticated: true, user: authService.safeUser(user), profile },
+  });
+});
+
 const me = asyncHandler(async (req, res) => {
   const user = await userModel.findById(req.user.id);
   if (!user) throw new AppError(404, 'Account not found.', 'USER_NOT_FOUND');
@@ -72,4 +93,4 @@ const resetPassword = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { register, login, logout, refresh, me, updateProfile, forgotPassword, resetPassword };
+module.exports = { register, login, logout, refresh, session, me, updateProfile, forgotPassword, resetPassword };
