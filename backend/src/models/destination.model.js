@@ -1,65 +1,36 @@
 'use strict';
 
 const db = require('../config/db');
-const { isMemory, mem, CATEGORIES, DESTINATIONS, DEMO_TESTIMONIALS } = require('./store');
+const { isMemory, mem, CATEGORIES, DEST_BY_SLUG, DEST_SEARCH_INDEX, DEMO_TESTIMONIALS } = require('./store');
 
 function listCategories() {
   return CATEGORIES;
 }
 
 function listDestinations({ scope, category, search, featured, page = 1, limit = 12 }) {
-  let items = DESTINATIONS.map((d) => ({
-    id: d.id,
-    slug: d.slug,
-    name: d.name,
-    stateOrRegion: d.stateOrRegion,
-    country: d.country,
-    scope: d.scope,
-    shortDescription: d.shortDescription,
-    description: d.description,
-    imageUrl: d.imageUrl,
-    bestSeason: d.bestSeason,
-    idealMinDays: d.idealMinDays,
-    idealMaxDays: d.idealMaxDays,
-    dailyBudgetMin: d.dailyBudgetMin,
-    dailyBudgetMid: d.dailyBudgetMid,
-    dailyBudgetLuxury: d.dailyBudgetLuxury,
-    lat: d.lat,
-    lng: d.lng,
-    rating: d.rating,
-    isFeatured: d.isFeatured,
-    categories: d.categories,
-    hiddenPlaces: d.hiddenPlaces,
-  }));
+  const hasScope = scope === 'domestic' || scope === 'international';
+  const wantFeatured = featured === true || featured === 'true';
+  const q = search ? search.toLowerCase() : '';
 
-  if (scope === 'domestic' || scope === 'international') {
-    items = items.filter((d) => d.scope === scope);
-  }
-  if (category) {
-    items = items.filter((d) => d.categories.includes(category));
-  }
-  if (featured === true || featured === 'true') {
-    items = items.filter((d) => d.isFeatured);
-  }
-  if (search) {
-    const q = search.toLowerCase();
-    items = items.filter(
-      (d) =>
-        d.name.toLowerCase().includes(q) ||
-        d.stateOrRegion.toLowerCase().includes(q) ||
-        d.country.toLowerCase().includes(q) ||
-        d.shortDescription.toLowerCase().includes(q)
-    );
+  // Single O(N) pass using precomputed projections, category Set, and lowercase searchText
+  const matched = [];
+  for (let i = 0; i < DEST_SEARCH_INDEX.length; i++) {
+    const entry = DEST_SEARCH_INDEX[i];
+    const p = entry.projection;
+    if (hasScope && p.scope !== scope) continue;
+    if (category && !entry.categorySet.has(category)) continue;
+    if (wantFeatured && !p.isFeatured) continue;
+    if (q && !entry.searchText.includes(q)) continue;
+    matched.push(p);
   }
 
-  const total = items.length;
+  const total = matched.length;
   const start = (page - 1) * limit;
-  const paged = items.slice(start, start + limit);
-  return { items: paged, total };
+  return { items: matched.slice(start, start + limit), total };
 }
 
 function getDestinationBySlug(slug) {
-  return DESTINATIONS.find((d) => d.slug === slug) || null;
+  return DEST_BY_SLUG.get(slug) || null;
 }
 
 async function listTestimonials() {

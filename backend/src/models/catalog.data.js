@@ -453,4 +453,34 @@ const DEMO_TESTIMONIALS = [
   },
 ];
 
-module.exports = { CATEGORIES, DESTINATIONS, DEMO_TESTIMONIALS };
+// Precomputed O(1) lookup and search index built once at startup
+const DEST_BY_SLUG = new Map(DESTINATIONS.map((d) => [d.slug, d]));
+const DEST_SEARCH_INDEX = DESTINATIONS.map((d) => ({
+  projection: {
+    id: d.id,
+    slug: d.slug,
+    name: d.name,
+    stateOrRegion: d.stateOrRegion,
+    country: d.country,
+    scope: d.scope,
+    shortDescription: d.shortDescription,
+    description: d.description,
+    imageUrl: d.imageUrl,
+    bestSeason: d.bestSeason,
+    idealMinDays: d.idealMinDays,
+    idealMaxDays: d.idealMaxDays,
+    dailyBudgetMin: d.dailyBudgetMin,
+    dailyBudgetMid: d.dailyBudgetMid,
+    dailyBudgetLuxury: d.dailyBudgetLuxury,
+    lat: d.lat,
+    lng: d.lng,
+    rating: d.rating,
+    isFeatured: d.isFeatured,
+    categories: d.categories,
+    hiddenPlaces: d.hiddenPlaces,
+  },
+  categorySet: new Set(d.categories),
+  searchText: `${d.name} ${d.stateOrRegion} ${d.country} ${d.shortDescription}`.toLowerCase(),
+}));
+
+module.exports = { CATEGORIES, DESTINATIONS, DEST_BY_SLUG, DEST_SEARCH_INDEX, DEMO_TESTIMONIALS };

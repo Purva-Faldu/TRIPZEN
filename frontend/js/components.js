@@ -56,7 +56,7 @@ export function syncAdaptiveLogos(root = document) {
     }
     const isDarkContext = Boolean(
       el.closest('[data-theme="dark"], .dark-section, .footer') ||
-      el.closest('.navbar.navbar-hero:not(.nav-scrolled):not(.navbar-scrolled)')
+      el.closest('.navbar.navbar-hero')
     );
     el.setAttribute('data-resolved-theme', isDarkContext ? 'dark' : 'light');
   });
@@ -143,9 +143,12 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
   if (isHeroHome) {
     const syncHeroScroll = () => {
       host.classList.toggle('navbar-scrolled', window.scrollY > 40);
+      syncAdaptiveLogos(host);
     };
     syncHeroScroll();
     window.addEventListener('scroll', syncHeroScroll, { passive: true });
+  } else {
+    syncAdaptiveLogos(host);
   }
 
   const closeMobileMenu = () => {
@@ -341,4 +344,5 @@ export function renderFooter(basePrefix = '') {
       </div>
     </div>
   `;
+  syncAdaptiveLogos(host);
 }

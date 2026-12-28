@@ -6,17 +6,16 @@
  * realistic local travel times, strict dietary meal matches, and honest budgets.
  */
 
-const { DESTINATIONS } = require('../models/catalog.data');
+const { DESTINATIONS, DEST_BY_SLUG } = require('../models/catalog.data');
 const { calculateBudgetBreakdown, TRANSPORT_LABELS } = require('./budget.service');
 const { recommendHotels, recommendRestaurants, compareTransportOptions } = require('./recommendation.service');
 
 function selectDestination(input) {
   const scope = input.destinationScope || 'domestic';
-  const scopeList = DESTINATIONS.filter((d) => d.scope === scope);
 
   if (input.destinationMode === 'specific') {
     if (input.destinationSlug) {
-      const bySlug = DESTINATIONS.find((d) => d.slug === input.destinationSlug);
+      const bySlug = DEST_BY_SLUG.get(input.destinationSlug);
       if (bySlug) return bySlug;
     }
     if (input.destinationQuery) {
@@ -38,15 +37,27 @@ function selectDestination(input) {
     : input.budget;
   const dailyBudgetPerPerson = totalBudget / Math.max(1, (input.adults + input.children) * input.durationDays);
 
-  const scored = (scopeList.length ? scopeList : DESTINATIONS).map((dest) => {
-    const catOverlap = dest.categories.filter((c) => desiredCats.has(c)).length;
+  const scopeList = DESTINATIONS.filter((d) => d.scope === scope);
+  const pool = scopeList.length ? scopeList : DESTINATIONS;
+  let bestDest = pool[0];
+  let bestScore = -Infinity;
+
+  for (let i = 0; i < pool.length; i++) {
+    const dest = pool[i];
+    let catOverlap = 0;
+    for (let j = 0; j < dest.categories.length; j++) {
+      if (desiredCats.has(dest.categories[j])) catOverlap += 1;
+    }
     const budgetScore = dailyBudgetPerPerson >= dest.dailyBudgetMin ? 2 : 0;
     const comfortScore = dailyBudgetPerPerson >= dest.dailyBudgetMid ? 1 : 0;
-    return { dest, score: catOverlap * 3 + budgetScore + comfortScore + (dest.rating || 4) * 0.2 };
-  });
+    const score = catOverlap * 3 + budgetScore + comfortScore + (dest.rating || 4) * 0.2;
+    if (score > bestScore) {
+      bestScore = score;
+      bestDest = dest;
+    }
+  }
 
-  scored.sort((a, b) => b.score - a.score);
-  return scored[0].dest;
+  return bestDest;
 }
 
 function generateTripPlan(input) {
@@ -63,21 +74,23 @@ function generateTripPlan(input) {
   const preferHidden = styleSet.has('less_crowded');
   const preferredTransportLabel = TRANSPORT_LABELS[input.preferredTransport] || input.preferredTransport || 'Train';
 
-  const poolAttractions = [...destination.attractions];
-  // Prioritize attractions matching user's style/categories
+  // O(K) linear partition: prioritize attractions matching user's style/categories
   const interestTags = new Set([...(input.categories || []), ...(input.travelStyles || [])]);
-  poolAttractions.sort((a, b) => {
-    const aScore = interestTags.has(a.tag) ? 1 : 0;
-    const bScore = interestTags.has(b.tag) ? 1 : 0;
-    return bScore - aScore;
-  });
+  const preferredAttractions = [];
+  const otherAttractions = [];
+  for (const attr of destination.attractions) {
+    if (interestTags.has(attr.tag)) preferredAttractions.push(attr);
+    else otherAttractions.push(attr);
+  }
+  const poolAttractions = [...preferredAttractions, ...otherAttractions];
 
   const restList = restaurants.recommendations;
   const pickRest = (idx) => restList[idx % restList.length];
   const perMealGroupCost = (rest) => Math.round(rest.estimatedMealCostInr * (input.adults + input.children * 0.6));
   const localCabEst = destination.scope === 'international' ? 420 : 160;
-  const dailyFoodTarget = Math.round((budget.lineItems.find((i) => i.category === 'food')?.amountInr || 0) / days);
-  const dailyLocalTarget = Math.round((budget.lineItems.find((i) => i.category === 'local_transport')?.amountInr || 0) / days);
+  const lineItemByCat = new Map(budget.lineItems.map((i) => [i.category, i.amountInr]));
+  const dailyFoodTarget = Math.round((lineItemByCat.get('food') || 0) / days);
+  const dailyLocalTarget = Math.round((lineItemByCat.get('local_transport') || 0) / days);
 
   // Use a non-repeating index cursor so multi-day trips feel varied and authentic
   let attractionIdx = 0;

@@ -18,6 +18,10 @@ async function createTrip(userId, plan) {
       ...plan,
     };
     mem.trips.set(id, record);
+    if (!mem.tripsByUser.has(userId)) {
+      mem.tripsByUser.set(userId, new Set());
+    }
+    mem.tripsByUser.get(userId).add(id);
     return record;
   }
 
@@ -98,11 +102,18 @@ async function createTrip(userId, plan) {
       }
     }
 
-    for (const item of plan.budget.lineItems) {
+    if (plan.budget.lineItems.length > 0) {
       await client.query(
         `INSERT INTO trip_expenses (trip_id, category, label, amount_inr, share_percent, notes)
-         VALUES ($1,$2,$3,$4,$5,$6)`,
-        [id, item.category, item.label, item.amountInr, item.sharePercent, item.notes]
+         SELECT $1, * FROM UNNEST($2::text[], $3::text[], $4::int[], $5::numeric[], $6::text[])`,
+        [
+          id,
+          plan.budget.lineItems.map((item) => item.category),
+          plan.budget.lineItems.map((item) => item.label),
+          plan.budget.lineItems.map((item) => item.amountInr),
+          plan.budget.lineItems.map((item) => item.sharePercent),
+          plan.budget.lineItems.map((item) => item.notes),
+        ]
       );
     }
 
@@ -120,9 +131,14 @@ async function createTrip(userId, plan) {
 
 async function listUserTrips(userId) {
   if (isMemory()) {
-    return Array.from(mem.trips.values())
-      .filter((t) => t.userId === userId)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const ids = mem.tripsByUser.get(userId);
+    if (!ids || ids.size === 0) return [];
+    const results = [];
+    for (const tripId of ids) {
+      const t = mem.trips.get(tripId);
+      if (t) results.push(t);
+    }
+    return results.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   }
   const { rows } = await db.query(
     `SELECT t.*, tp.categories, tp.accommodation_type, tp.room_type, tp.food_preference,
@@ -321,6 +337,7 @@ async function deleteTrip(id, userId) {
     const t = mem.trips.get(id);
     if (!t || t.userId !== userId) return false;
     mem.trips.delete(id);
+    mem.tripsByUser.get(userId)?.delete(id);
     return true;
   }
   const res = await db.query(`DELETE FROM trips WHERE id = $1 AND user_id = $2`, [id, userId]);

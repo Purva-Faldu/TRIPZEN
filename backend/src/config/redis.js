@@ -18,6 +18,9 @@ function localGet(key) {
     localCache.delete(key);
     return null;
   }
+  // Refresh LRU recency in O(1)
+  localCache.delete(key);
+  localCache.set(key, item);
   return item.value;
 }
 

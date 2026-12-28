@@ -250,10 +250,13 @@ function calculateBudgetBreakdown(input, destination) {
     }
   }
 
+  const foodLabel = (input.foodPreference || 'vegetarian').replace(/_/g, ' ');
+  const stayLabel = input.accommodationType || 'budget';
+
   const lineItems = [
     { category: 'transportation', label: 'Transportation', amountInr: transportTotal, notes: `Round-trip est. via ${TRANSPORT_LABELS[preferredMode] || preferredMode}` },
-    { category: 'accommodation', label: 'Accommodation', amountInr: accommodationTotal, notes: `${nights} night(s) × ${rooms} room(s) (${input.accommodationType})` },
-    { category: 'food', label: 'Food', amountInr: foodTotal, notes: `${input.foodPreference.replace('_', ' ')} meals for ${travellers} traveller(s)` },
+    { category: 'accommodation', label: 'Accommodation', amountInr: accommodationTotal, notes: `${nights} night(s) × ${rooms} room(s) (${stayLabel})` },
+    { category: 'food', label: 'Food', amountInr: foodTotal, notes: `${foodLabel} meals for ${travellers} traveller(s)` },
     { category: 'sightseeing', label: 'Sightseeing', amountInr: sightseeingTotal, notes: 'Entry tickets & heritage/nature viewpoints' },
     { category: 'activities', label: 'Activities', amountInr: activitiesTotal, notes: 'Experiences, boating, guided walks & passes' },
     { category: 'local_transport', label: 'Local Transportation', amountInr: localTransportTotal, notes: 'Autos, cabs, buses or scooter rentals on ground' },

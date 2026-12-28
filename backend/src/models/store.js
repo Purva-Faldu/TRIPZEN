@@ -8,7 +8,7 @@
 
 const crypto = require('crypto');
 const env = require('../config/env');
-const { CATEGORIES, DESTINATIONS, DEMO_TESTIMONIALS } = require('./catalog.data');
+const { CATEGORIES, DESTINATIONS, DEST_BY_SLUG, DEST_SEARCH_INDEX, DEMO_TESTIMONIALS } = require('./catalog.data');
 
 const isMemory = () => env.dataStore === 'memory';
 
@@ -19,6 +19,7 @@ const mem = {
   profiles: new Map(),        // userId -> profile
   resetTokens: new Map(),     // tokenHash -> { userId, expiresAt, usedAt }
   trips: new Map(),           // id -> full trip record
+  tripsByUser: new Map(),     // userId -> Set(tripId) for O(U) user trip lookup
   savedDestinations: new Map(), // userId -> Set(destSlug)
   sharedTrips: new Map(),     // shareToken -> { tripId, createdBy, expiresAt, isRevoked, viewCount, createdAt }
   reviews: [...DEMO_TESTIMONIALS],
@@ -28,4 +29,4 @@ function newId() {
   return crypto.randomUUID();
 }
 
-module.exports = { isMemory, mem, newId, CATEGORIES, DESTINATIONS, DEMO_TESTIMONIALS };
+module.exports = { isMemory, mem, newId, CATEGORIES, DESTINATIONS, DEST_BY_SLUG, DEST_SEARCH_INDEX, DEMO_TESTIMONIALS };

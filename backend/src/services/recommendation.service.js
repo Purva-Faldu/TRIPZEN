@@ -19,11 +19,13 @@ const HOTEL_TIERS = [
   { key: 'luxury', nameSuffix: 'Royal Meridian Sanctuary', factor: 3.1, rating: 4.9, amenities: ['Infinity Pool', 'Concierge', 'Fine Dining', 'Private Balcony'] },
 ];
 
+const HOTEL_TIER_MAP = new Map(HOTEL_TIERS.map((t) => [t.key, t]));
+
 function recommendHotels(destination, input, budgetResult) {
   const requested = input.accommodationType || 'budget';
   const maxNightly = budgetResult.nightlyRateEstInr || Math.round(destination.dailyBudgetMid * 0.55);
 
-  const selectedTier = HOTEL_TIERS.find((t) => t.key === requested) || HOTEL_TIERS[2];
+  const selectedTier = HOTEL_TIER_MAP.get(requested) || HOTEL_TIERS[2];
   const candidateTiers = [
     selectedTier,
     ...HOTEL_TIERS.filter((t) => t.key !== requested && t.factor <= selectedTier.factor * 1.25),
@@ -64,7 +66,7 @@ function recommendHotels(destination, input, budgetResult) {
 // Strict dietary-compliant meal & sample restaurant builder
 const DIETARY_MENUS = {
   jain: {
-    label: 'Jain (No Onion, Garlic, Root Veg or Non-Veg)',
+    label: 'Jain (100% Sattvic, Root-Free & Pure Veg)',
     dishes: ['Jain Dal Tadka & Phulka', 'Paneer Lababdar (Jain)', 'Sabudana Khichdi', 'Jain Vegetable Pulao', 'Sattvic Thali'],
     cuisine: 'Pure Veg & Jain Sattvic',
     costFactor: 1.0,

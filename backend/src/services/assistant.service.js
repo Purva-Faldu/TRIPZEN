@@ -9,7 +9,7 @@
 
 const env = require('../config/env');
 const logger = require('../config/logger');
-const { DESTINATIONS } = require('../models/catalog.data');
+const { DEST_BY_SLUG } = require('../models/catalog.data');
 
 function buildSystemPrompt(tripContext) {
   const ctxSummary = tripContext
@@ -92,7 +92,7 @@ function smartFallbackReply(message, tripContext) {
   const q = message.toLowerCase();
   const destName = tripContext?.destination?.name || 'your destination';
   const destSlug = tripContext?.destination?.slug;
-  const catalogDest = DESTINATIONS.find((d) => d.slug === destSlug);
+  const catalogDest = destSlug ? DEST_BY_SLUG.get(destSlug) : null;
   const currentBudget = tripContext?.budget?.totalBudgetInr || 15000;
   const estTotal = tripContext?.budget?.estimatedTotalInr || currentBudget;
   const days = tripContext?.preferences?.durationDays || 4;
