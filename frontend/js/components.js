@@ -26,6 +26,52 @@ export function clearUserCache() {
   currentUserCache = null;
 }
 
+/**
+ * Reusable AdaptiveLogo component.
+ * Automatically selects the light-background (dark green + gold) or
+ * dark-background (white + gold) logo based on the active header/theme context
+ * or an explicit `variant` ('auto' | 'light' | 'dark').
+ */
+export function AdaptiveLogo({ basePrefix = '', variant = 'auto', height = '56px', className = '' } = {}) {
+  const p = basePrefix;
+  const cls = ['adaptive-logo', className].filter(Boolean).join(' ');
+  const styleAttr = height ? `style="height:${height};width:auto;"` : '';
+  return `
+    <span class="${cls}" data-logo-variant="${variant}">
+      <img src="${p}assets/images/tripzen-logo.png" alt="TRIPZEN" class="adaptive-logo-img adaptive-logo-img--light-bg" ${styleAttr} />
+      <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" class="adaptive-logo-img adaptive-logo-img--dark-bg" ${styleAttr} />
+    </span>
+  `;
+}
+
+let adaptiveLogoObserverInitialized = false;
+
+export function syncAdaptiveLogos(root = document) {
+  const logos = root.querySelectorAll('.adaptive-logo');
+  logos.forEach((el) => {
+    const explicit = el.getAttribute('data-logo-variant') || 'auto';
+    if (explicit === 'light' || explicit === 'dark') {
+      el.setAttribute('data-resolved-theme', explicit);
+      return;
+    }
+    const isDarkContext = Boolean(
+      el.closest('[data-theme="dark"], .dark-section, .footer') ||
+      el.closest('.navbar.navbar-hero:not(.nav-scrolled):not(.navbar-scrolled)')
+    );
+    el.setAttribute('data-resolved-theme', isDarkContext ? 'dark' : 'light');
+  });
+
+  if (!adaptiveLogoObserverInitialized && typeof MutationObserver !== 'undefined') {
+    adaptiveLogoObserverInitialized = true;
+    const observer = new MutationObserver(() => syncAdaptiveLogos(document));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ['class', 'data-theme', 'data-logo-variant']
+    });
+  }
+}
+
 export function renderNavbar(activeKey = 'home', basePrefix = '') {
   const host = document.getElementById('site-navbar');
   if (!host) return;
@@ -49,8 +95,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     ? `
     <div class="container nav-inner-centered" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;">
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home" style="justify-self:start;">
-        <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" class="brand-logo-img brand-logo-dark-bg" />
-        <img src="${p}assets/images/tripzen-logo.png" alt="TRIPZEN" class="brand-logo-img brand-logo-light-bg" />
+        ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
       </a>
 
       <ul class="nav-links" id="navLinks" style="justify-self:center;display:flex;align-items:center;gap:1.5rem;">
@@ -74,7 +119,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     : `
     <div class="container nav-inner">
       <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
-        <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" style="height:56px;width:auto;display:block;object-fit:contain;" />
+        ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
       </a>
 
       <ul class="nav-links" id="navLinks">
@@ -239,7 +284,7 @@ export function renderFooter(basePrefix = '') {
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="${p}index.html" class="brand-logo">
-            <img src="${p}assets/images/tripzen-logo.png" alt="TRIPZEN" style="height:56px;width:auto;display:block;object-fit:contain;" />
+            ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
           </a>
           <p>Your Journey. Your Budget. Your Perfect Plan. Smart, calm, budget-aware travel planning built for real travellers across India and abroad.</p>
           <div class="footer-socials" aria-label="Social media links">

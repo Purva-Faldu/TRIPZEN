@@ -526,6 +526,59 @@ button {
   display: block;
 }
 
+/* AdaptiveLogo component: automatic light/dark background adaptation */
+.adaptive-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.adaptive-logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Default (light background): show dark-green+gold logo, hide white+gold logo */
+.adaptive-logo-img--dark-bg {
+  display: none;
+}
+
+.adaptive-logo-img--light-bg {
+  display: block;
+}
+
+/* Dark background contexts: explicit dark variant, dark-section, dark theme, footer, or unscrolled hero navbar */
+.adaptive-logo[data-resolved-theme="dark"] .adaptive-logo-img--light-bg,
+.adaptive-logo[data-logo-variant="dark"] .adaptive-logo-img--light-bg,
+.dark-section .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg,
+[data-theme="dark"] .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg,
+.footer .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg,
+.navbar.navbar-hero:not(.nav-scrolled):not(.navbar-scrolled) .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg {
+  display: none;
+}
+
+.adaptive-logo[data-resolved-theme="dark"] .adaptive-logo-img--dark-bg,
+.adaptive-logo[data-logo-variant="dark"] .adaptive-logo-img--dark-bg,
+.dark-section .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg,
+[data-theme="dark"] .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg,
+.footer .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg,
+.navbar.navbar-hero:not(.nav-scrolled):not(.navbar-scrolled) .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg {
+  display: block;
+}
+
+/* Explicit light override */
+.adaptive-logo[data-resolved-theme="light"] .adaptive-logo-img--light-bg,
+.adaptive-logo[data-logo-variant="light"] .adaptive-logo-img--light-bg {
+  display: block;
+}
+
+.adaptive-logo[data-resolved-theme="light"] .adaptive-logo-img--dark-bg,
+.adaptive-logo[data-logo-variant="light"] .adaptive-logo-img--dark-bg {
+  display: none;
+}
+
 .nav-inner-centered {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -893,6 +946,59 @@ button {
 .dark-section .brand-logo-dark-bg,
 [data-theme="dark"] .brand-logo-dark-bg {
   display: block;
+}
+
+/* AdaptiveLogo component: automatic light/dark background adaptation */
+.adaptive-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.adaptive-logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Default (light background): show dark-green+gold logo, hide white+gold logo */
+.adaptive-logo-img--dark-bg {
+  display: none;
+}
+
+.adaptive-logo-img--light-bg {
+  display: block;
+}
+
+/* Dark background contexts: explicit dark variant, dark-section, dark theme, footer, or unscrolled hero navbar */
+.adaptive-logo[data-resolved-theme="dark"] .adaptive-logo-img--light-bg,
+.adaptive-logo[data-logo-variant="dark"] .adaptive-logo-img--light-bg,
+.dark-section .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg,
+[data-theme="dark"] .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg,
+.footer .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg,
+.navbar.navbar-hero:not(.nav-scrolled):not(.navbar-scrolled) .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--light-bg {
+  display: none;
+}
+
+.adaptive-logo[data-resolved-theme="dark"] .adaptive-logo-img--dark-bg,
+.adaptive-logo[data-logo-variant="dark"] .adaptive-logo-img--dark-bg,
+.dark-section .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg,
+[data-theme="dark"] .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg,
+.footer .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg,
+.navbar.navbar-hero:not(.nav-scrolled):not(.navbar-scrolled) .adaptive-logo:not([data-logo-variant="light"]) .adaptive-logo-img--dark-bg {
+  display: block;
+}
+
+/* Explicit light override */
+.adaptive-logo[data-resolved-theme="light"] .adaptive-logo-img--light-bg,
+.adaptive-logo[data-logo-variant="light"] .adaptive-logo-img--light-bg {
+  display: block;
+}
+
+.adaptive-logo[data-resolved-theme="light"] .adaptive-logo-img--dark-bg,
+.adaptive-logo[data-logo-variant="light"] .adaptive-logo-img--dark-bg {
+  display: none;
 }
 
 .nav-inner-centered {
