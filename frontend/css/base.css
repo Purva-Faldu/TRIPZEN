@@ -1055,10 +1055,15 @@ html, body {
 
 @media (max-width: 640px) {
   .container { padding: 0 var(--page-pad-mobile); }
-  .section { padding: var(--space-12) 0; }
+  .section { padding: var(--space-8) 0; }
+  .section-head { margin-bottom: var(--space-6); }
   .adaptive-logo-img,
   .brand-logo-img { height: 42px !important; }
-  .footer-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+  .footer { padding: var(--space-8) 0 var(--space-6); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-6); }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { padding-top: var(--space-4); gap: var(--space-2); }
+  .toast-container { left: var(--page-pad-mobile); right: var(--page-pad-mobile); max-width: none; bottom: var(--space-4); }
   .navbar.menu-open .nav-links,
   .navbar.menu-open .nav-actions {
     padding-inline: var(--page-pad-mobile);
@@ -1068,4 +1073,9 @@ html, body {
     border-radius: var(--radius-lg);
     overflow: hidden;
   }
+}
+
+@media (max-width: 360px) {
+  .container { padding: 0 14px; }
+  .footer-grid { grid-template-columns: 1fr; }
 }
