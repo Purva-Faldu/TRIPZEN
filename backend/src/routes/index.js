@@ -32,6 +32,7 @@ router.post('/auth/logout', authCtrl.logout);
 router.post('/auth/refresh', authLimiter, authCtrl.refresh);
 router.post('/auth/forgot-password', authLimiter, validate(forgotPasswordSchema), authCtrl.forgotPassword);
 router.post('/auth/reset-password', authLimiter, validate(resetPasswordSchema), authCtrl.resetPassword);
+router.get('/auth/session', optionalAuth, authCtrl.session);
 router.get('/auth/me', requireAuth, authCtrl.me);
 router.put('/auth/profile', requireAuth, validate(updateProfileSchema), authCtrl.updateProfile);
 

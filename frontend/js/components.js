@@ -5,6 +5,7 @@ import { api } from './api.js';
 import { escapeHtml, getSvgIcon } from './utils.js';
 
 let currentUserCache = null;
+let currentUserPromise = null;
 let activeNavKey = null;
 let navObserver = null;
 let navListenersBound = false;
@@ -13,17 +14,26 @@ let isProgrammaticScroll = false;
 
 export async function getCurrentUser(force = false) {
   if (!force && currentUserCache !== null) return currentUserCache;
-  try {
-    const res = await api.get('/auth/me');
-    currentUserCache = res?.data?.user || false;
-  } catch (_) {
-    currentUserCache = false;
-  }
-  return currentUserCache || null;
+  if (!force && currentUserPromise) return currentUserPromise;
+
+  currentUserPromise = (async () => {
+    try {
+      const res = await api.get('/auth/session');
+      currentUserCache = res?.data?.user || false;
+    } catch (_) {
+      currentUserCache = false;
+    } finally {
+      currentUserPromise = null;
+    }
+    return currentUserCache || null;
+  })();
+
+  return currentUserPromise;
 }
 
 export function clearUserCache() {
   currentUserCache = null;
+  currentUserPromise = null;
 }
 
 /**
