@@ -285,6 +285,25 @@
   }
 }
 
+@media (max-width: 767px) {
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .why-card {
+    padding: var(--space-4);
+    min-width: 0;
+  }
+  .why-card h3 {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  .why-card p {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+}
+
 @media (max-width: 640px) {
   .slow-banner {
     height: 240px;
@@ -1020,6 +1039,25 @@
   }
 }
 
+@media (max-width: 767px) {
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .why-card {
+    padding: var(--space-4);
+    min-width: 0;
+  }
+  .why-card h3 {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  .why-card p {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+}
+
 @media (max-width: 640px) {
   .dest-filter-bar {
     grid-template-columns: 1fr;
@@ -1028,7 +1066,7 @@
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
   }
-  .why-grid, .dest-grid, .testimonial-grid, .features-split {
+  .dest-grid, .testimonial-grid, .features-split {
     grid-template-columns: 1fr;
     gap: var(--space-3);
   }
