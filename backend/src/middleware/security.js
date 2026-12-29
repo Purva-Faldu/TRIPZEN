@@ -33,8 +33,13 @@ function buildHelmet() {
 }
 
 function buildCors() {
+  const extraFrontendOrigins = String(env.frontendUrl || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   const allowedOrigins = new Set([
-    env.frontendUrl,
+    ...extraFrontendOrigins,
     env.appUrl,
     'http://localhost:3000',
     'http://127.0.0.1:3000',
