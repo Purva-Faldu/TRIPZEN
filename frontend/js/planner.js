@@ -3,6 +3,7 @@ import { api } from './api.js';
 import { renderNavbar, renderFooter, getCurrentUser, clearUserCache } from './components.js';
 import { escapeHtml, formatINR, formatLabel, showToast } from './utils.js';
 import { LOCAL_CATEGORIES, LOCAL_DESTINATIONS } from './data/catalog-data.js';
+import { VIBE_CATEGORIES } from './data/vibes-data.js';
 import { generateLocalTripPlan } from './local-planner-engine.js';
 
 const STEPS = [
@@ -45,7 +46,7 @@ const state = {
 };
 
 function mergeVibesDestinations(baseList) {
-  const vibes = Array.isArray(window.VIBES_CATEGORIES) ? window.VIBES_CATEGORIES : [];
+  const vibes = Array.isArray(VIBE_CATEGORIES) ? VIBE_CATEGORIES : [];
   const merged = baseList.map((d) => ({ ...d, categories: Array.isArray(d.categories) ? [...d.categories] : [] }));
   const byKey = new Map(merged.map((d) => [d.slug || d.id || d.name, d]));
   for (const cat of vibes) {
