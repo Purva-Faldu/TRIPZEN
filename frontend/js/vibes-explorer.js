@@ -286,13 +286,15 @@ export function initVibesExplorer(containerId) {
     host.querySelector('#vibesDestPrev')?.addEventListener('click', goPrev);
     host.querySelector('#vibesDestNext')?.addEventListener('click', goNext);
 
-    // Clicking anywhere on a destination card ONLY selects it (never opens planner)
+    // Clicking anywhere on a destination card (except Explore Destination) advances or selects it
     cards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
-        if (e.target.closest('.explore-dest-btn')) return;
+        if (e.target.closest('.explore-dest-btn, button, a')) return;
         if (idx !== state.destIndex) {
           state.destIndex = idx;
           updateDestClasses();
+        } else {
+          goNext();
         }
       });
     });
