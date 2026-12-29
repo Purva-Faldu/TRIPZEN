@@ -227,30 +227,65 @@
   .hero-fan-card { width: 165px; height: 225px; margin: 0 -18px; }
 }
 
-@media (max-width: 640px) {
+.hero-carousel-dots {
+  display: none;
+}
+
+@media (max-width: 767px) {
   .hero-cards-fan {
+    display: flex;
     justify-content: flex-start;
     overflow-x: auto;
-    padding: var(--space-4) var(--page-pad-mobile);
-    gap: 12px;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    padding: var(--space-3) 0;
+    gap: 0;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    touch-action: pan-y;
   }
   .hero-cards-fan::-webkit-scrollbar {
     display: none;
   }
   .hero-fan-card {
-    flex: 0 0 165px;
-    width: 165px;
-    height: 220px;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 240px;
     margin: 0;
     transform: none !important;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
     border: 1px solid rgba(255, 253, 248, 0.28);
     border-radius: 14px;
     overflow: hidden;
   }
+  .hero-carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .hero-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.35);
+    cursor: pointer;
+    transition: width 250ms ease, background-color 250ms ease;
+  }
+  .hero-carousel-dot.is-active {
+    width: 22px;
+    background: var(--color-accent, #D5AC62);
+  }
+}
+
+@media (max-width: 640px) {
   .slow-banner {
     height: 240px;
     border-radius: 14px;
