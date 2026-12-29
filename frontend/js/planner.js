@@ -176,36 +176,74 @@ function renderCategoryCards() {
   }).join('');
 }
 
+const FEATURED_DESTINATION_SLUGS = {
+  domestic: [
+    'manali',
+    'goa',
+    'jaipur',
+    'rishikesh',
+    'jaisalmer',
+    'varanasi',
+    'munnar',
+    'andaman-islands',
+    'dal-lake',
+    'baga-beach',
+    'ladakh',
+    'taj-mahal'
+  ],
+  international: [
+    'dubai',
+    'bali',
+    'interlaken',
+    'paris',
+    'tokyo',
+    'santorini',
+    'kyoto',
+    'phuket',
+    'maldives'
+  ]
+};
+
 function renderDestinationSuggestions() {
   const host = document.getElementById('destSuggestGrid');
   const q = (document.getElementById('destSearchInput')?.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const seen = new Set();
-  const list = destinations.filter((d) => {
-    if (d.scope !== state.destinationScope) return false;
-    const key = d.slug || d.id || d.name;
-    if (seen.has(key)) return false;
-    if (!q) {
+
+  let list;
+  if (!q) {
+    const scopeList = destinations.filter((d) => {
+      if (d.scope !== state.destinationScope) return false;
+      const key = d.slug || d.id || d.name;
+      if (seen.has(key)) return false;
       seen.add(key);
       return true;
-    }
-    const fields = [
-      d.name,
-      d.stateOrRegion,
-      d.state,
-      d.city,
-      d.district,
-      d.location,
-      d.country,
-      ...(Array.isArray(d.aliases) ? d.aliases : [])
-    ]
-      .filter(Boolean)
-      .map((val) => String(val).toLowerCase().replace(/\s+/g, ' '));
-    const matches = fields.some((f) => f.includes(q));
-    if (matches) seen.add(key);
-    return matches;
-  });
+    });
+    const featuredSlugs = FEATURED_DESTINATION_SLUGS[state.destinationScope] || [];
+    const bySlug = new Map(scopeList.map((d) => [String(d.slug || '').toLowerCase(), d]));
+    const featured = featuredSlugs.map((s) => bySlug.get(s)).filter(Boolean).slice(0, 9);
+    list = featured.length >= 6 ? featured : scopeList.slice(0, 9);
+  } else {
+    list = destinations.filter((d) => {
+      if (d.scope !== state.destinationScope) return false;
+      const key = d.slug || d.id || d.name;
+      if (seen.has(key)) return false;
+      const fields = [
+        d.name,
+        d.stateOrRegion,
+        d.state,
+        d.city,
+        d.district,
+        d.location,
+        d.country,
+        ...(Array.isArray(d.aliases) ? d.aliases : [])
+      ]
+        .filter(Boolean)
+        .map((val) => String(val).toLowerCase().replace(/\s+/g, ' '));
+      const matches = fields.some((f) => f.includes(q));
+      if (matches) seen.add(key);
+      return matches;
+    });
 
-  if (q) {
     list.sort((a, b) => {
       const an = (a.name || '').toLowerCase();
       const bn = (b.name || '').toLowerCase();
