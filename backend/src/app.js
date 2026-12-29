@@ -55,6 +55,8 @@ function createApp() {
   // Serve static frontend files cleanly (with caching headers for images/assets)
   const frontendDir = path.resolve(__dirname, '../../frontend');
   app.use('/assets', express.static(path.join(frontendDir, 'assets'), { maxAge: '7d', etag: true }));
+  app.use('/css', express.static(path.join(frontendDir, 'css'), { maxAge: env.isProd ? '1d' : '5m', etag: true }));
+  app.use('/js', express.static(path.join(frontendDir, 'js'), { maxAge: env.isProd ? '1d' : '5m', etag: true }));
   app.use(express.static(frontendDir, { maxAge: env.isProd ? '1h' : 0, etag: true }));
 
   // Handle unmatched /api routes as JSON 404
