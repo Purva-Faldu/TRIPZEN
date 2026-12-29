@@ -972,11 +972,59 @@
   }
 }
 
+.steps-carousel-dots {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  #how-it-works .steps-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 0;
+    width: 100%;
+    touch-action: pan-y;
+  }
+  #how-it-works .steps-grid::-webkit-scrollbar {
+    display: none;
+  }
+  #how-it-works .step-card {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .steps-carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--space-4);
+  }
+  .steps-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(16, 42, 67, 0.25);
+    cursor: pointer;
+    transition: width 250ms ease, background-color 250ms ease;
+  }
+  .steps-carousel-dot.is-active {
+    width: 22px;
+    background: var(--color-accent, #D5AC62);
+  }
+}
+
 @media (max-width: 640px) {
   .dest-filter-bar {
     grid-template-columns: 1fr;
   }
-  .steps-grid, .category-grid {
+  .category-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
   }
