@@ -46,28 +46,36 @@ const state = {
 
 function mergeVibesDestinations(baseList) {
   const vibes = Array.isArray(window.VIBES_CATEGORIES) ? window.VIBES_CATEGORIES : [];
-  const merged = [...baseList];
-  const seen = new Set(merged.map((d) => d.slug || d.id || d.name));
+  const merged = baseList.map((d) => ({ ...d, categories: Array.isArray(d.categories) ? [...d.categories] : [] }));
+  const byKey = new Map(merged.map((d) => [d.slug || d.id || d.name, d]));
   for (const cat of vibes) {
-    for (const scope of ['india', 'international']) {
-      const items = cat.destinations?.[scope] || [];
+    for (const rawScope of ['india', 'international']) {
+      const normalizedScope = rawScope === 'india' ? 'domestic' : 'international';
+      const items = cat.destinations?.[rawScope] || [];
       for (const item of items) {
         const key = item.slug || item.id || item.name;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        merged.push({
+        const existing = byKey.get(key);
+        if (existing) {
+          if (cat.id && !existing.categories.includes(cat.id)) {
+            existing.categories.push(cat.id);
+          }
+          continue;
+        }
+        const record = {
           id: item.id || key,
           slug: item.slug || key,
           name: item.name,
-          scope,
+          scope: normalizedScope,
           stateOrRegion: item.state || item.location || '',
           state: item.state || '',
           location: item.location || '',
-          country: item.country || (scope === 'india' ? 'India' : ''),
-          categories: [cat.id],
+          country: item.country || (normalizedScope === 'domestic' ? 'India' : ''),
+          categories: cat.id ? [cat.id] : [],
           imageUrl: item.image || '',
           description: item.description || '',
-        });
+        };
+        byKey.set(key, record);
+        merged.push(record);
       }
     }
   }
@@ -179,13 +187,32 @@ function renderDestinationSuggestions() {
       seen.add(key);
       return true;
     }
-    const fields = [d.name, d.stateOrRegion, d.state, d.city, d.district, d.location, d.country]
+    const fields = [
+      d.name,
+      d.stateOrRegion,
+      d.state,
+      d.city,
+      d.district,
+      d.location,
+      d.country,
+      ...(Array.isArray(d.aliases) ? d.aliases : [])
+    ]
       .filter(Boolean)
       .map((val) => String(val).toLowerCase().replace(/\s+/g, ' '));
     const matches = fields.some((f) => f.includes(q));
     if (matches) seen.add(key);
     return matches;
   });
+
+  if (q) {
+    list.sort((a, b) => {
+      const an = (a.name || '').toLowerCase();
+      const bn = (b.name || '').toLowerCase();
+      const aExact = an === q ? 0 : an.startsWith(q) ? 1 : 2;
+      const bExact = bn === q ? 0 : bn.startsWith(q) ? 1 : 2;
+      return aExact - bExact;
+    });
+  }
 
   if (!list.length) {
     host.innerHTML = `<div class="form-hint">No exact preset match — you can still type a destination or switch to "Open to Suggestions".</div>`;
