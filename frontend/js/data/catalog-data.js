@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Client-Side Reference Catalog (Fallback for offline / static browsing).
+ * YatraSetu Client-Side Reference Catalog (Fallback for offline / static browsing).
  * Clearly marked as sample/estimated planning data.
  */
 
@@ -33,7 +33,7 @@ export const LOCAL_DESTINATIONS = [
 ];
 
 export const DEMO_REVIEWS = [
-  { authorName: 'Aarav Mehta', authorLabel: 'Demo Testimonial · Solo Traveller', rating: 5, comment: 'TRIPZEN stretched a ₹12,000 budget into a calm 4-day Rishikesh plan with realistic rest time, honest transport comparisons, and zero surprise costs.', isDemo: true },
+  { authorName: 'Aarav Mehta', authorLabel: 'Demo Testimonial · Solo Traveller', rating: 5, comment: 'YatraSetu stretched a ₹12,000 budget into a calm 4-day Rishikesh plan with realistic rest time, honest transport comparisons, and zero surprise costs.', isDemo: true },
   { authorName: 'Priya & Rohan Nair', authorLabel: 'Demo Testimonial · Couple', rating: 5, comment: 'Most planners pack too much into a single day. Having a paced schedule with an emergency buffer already reserved made our trip genuinely relaxing.', isDemo: true },
   { authorName: 'Meera Kulkarni', authorLabel: 'Demo Testimonial · Family Planner', rating: 5, comment: 'Strict Jain and pure-veg restaurant filtering gave our family total confidence while planning Jaipur without worrying about dietary mismatches.', isDemo: true },
 ];

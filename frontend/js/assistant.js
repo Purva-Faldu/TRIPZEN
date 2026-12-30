@@ -1,5 +1,5 @@
 /**
- * TRIPZEN AI Travel Assistant Drawer Widget
+ * YatraSetu AI Travel Assistant Drawer Widget
  * Communicates strictly with the server-side /api/assistant/chat endpoint.
  */
 import { api } from './api.js';
@@ -31,7 +31,7 @@ export function mountAssistant({ getTripContext, onApplyPatch }) {
   drawer.innerHTML = `
     <div class="ai-head">
       <div>
-        <h4>TRIPZEN AI Assistant</h4>
+        <h4>YatraSetu AI Assistant</h4>
         <span style="font-size:0.72rem;color:rgba(255,255,255,0.75);" id="aiProviderBadge">Context-aware travel helper</span>
       </div>
       <button type="button" id="aiCloseBtn" style="color:#fff;font-size:1.3rem;" aria-label="Close assistant">×</button>

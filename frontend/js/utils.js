@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Shared Frontend Utilities
+ * YatraSetu Shared Frontend Utilities
  * XSS-safe escaping, INR currency formatting, toast alerts, and clean SVG icons.
  */
 

@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Client-Side Preview Trip Generator
+ * YatraSetu Client-Side Preview Trip Generator
  * Used ONLY when the Express backend API is offline/unreachable (e.g., static
  * preview mode on localhost:8080 without Node.js). When the Node.js backend
  * is running, the frontend always uses POST /api/trips/generate.

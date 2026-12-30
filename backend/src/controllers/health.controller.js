@@ -13,7 +13,7 @@ async function getHealth(_req, res) {
   res.status(isHealthy ? 200 : 503).json({
     success: isHealthy,
     status: isHealthy ? 'ok' : 'degraded',
-    service: 'TRIPZEN API',
+    service: 'YatraSetu API',
     version: '1.0.0',
     environment: env.nodeEnv,
     timestamp: new Date().toISOString(),
@@ -38,7 +38,7 @@ function getPublicConfig(_req, res) {
   res.json({
     success: true,
     data: {
-      brandName: 'TRIPZEN',
+      brandName: 'YatraSetu',
       tagline: 'Your Journey. Your Budget. Your Perfect Plan.',
       currency: 'INR',
       mapsProvider: env.googleMapsApiKey ? 'google' : 'leaflet',

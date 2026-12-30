@@ -11,7 +11,7 @@ async function start() {
   const app = createApp();
 
   const server = app.listen(env.port, () => {
-    logger.info('TRIPZEN server listening', {
+    logger.info('YatraSetu server listening', {
       port: env.port,
       nodeEnv: env.nodeEnv,
       dataStore: env.dataStore,
@@ -30,7 +30,7 @@ async function start() {
     logger.info(`Received ${signal}; shutting down gracefully`);
     server.close(async () => {
       await Promise.allSettled([closeRedis(), closeDb()]);
-      logger.info('TRIPZEN shutdown complete');
+      logger.info('YatraSetu shutdown complete');
       process.exit(0);
     });
     setTimeout(() => {

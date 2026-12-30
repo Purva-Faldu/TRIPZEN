@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Fetch API Client
+ * YatraSetu Fetch API Client
  * Uses HttpOnly cookies for JWT authentication + double-submit CSRF header.
  * Never stores tokens or secrets in localStorage.
  */
@@ -58,7 +58,7 @@ async function request(path, options = {}) {
       throw new ApiError(408, 'Request timed out. Please try again.', 'TIMEOUT');
     }
     if (err instanceof ApiError) throw err;
-    throw new ApiError(0, 'Unable to reach TRIPZEN server right now.', 'NETWORK_ERROR');
+    throw new ApiError(0, 'Unable to reach YatraSetu server right now.', 'NETWORK_ERROR');
   } finally {
     clearTimeout(timeout);
   }

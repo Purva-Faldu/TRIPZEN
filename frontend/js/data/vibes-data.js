@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Interactive "Explore By Vibes" Data Structure
+ * YatraSetu Interactive "Explore By Vibes" Data Structure
  * 10 unique categories, each with category-matched India & International region images
  * and distinct India & International destination collections.
  * Every single image path/URL in this file is 100% unique (zero repetition).
@@ -55,7 +55,7 @@ export const VIBE_CATEGORIES = [
           id: 'shivrajpur-beach', slug: 'shivrajpur-beach', name: 'Shivrajpur Beach', category: 'beaches', country: 'India', state: 'Gujarat', location: 'Dwarka, Devbhumi Dwarka, Gujarat',
           bestTime: 'Oct – Mar', budget: 1650,
           image: './assets/images/cat-beaches.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Shivrajpur Commons verification)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Shivrajpur Commons verification)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Blue Flag certified white-sand shoreline near Dwarka with gentle waves and clear shallow waters.',
         },
         {
@@ -143,7 +143,7 @@ export const VIBE_CATEGORIES = [
           id: 'mullayanagiri', slug: 'mullayanagiri', name: 'Mullayanagiri', category: 'mountains', country: 'India', state: 'Karnataka', location: 'Chikmagalur, Western Ghats, Karnataka',
           bestTime: 'Sep – Feb', budget: 1550,
           image: './assets/images/cat-mountains.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Mullayanagiri Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Mullayanagiri Commons photo)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Karnataka’s highest peak in the Baba Budangiri range, known for misty coffee-estate trails and ridge views.',
         },
         {
@@ -171,7 +171,7 @@ export const VIBE_CATEGORIES = [
           id: 'gorichen-peak', slug: 'gorichen-peak', name: 'Gorichen Peak', category: 'mountains', country: 'India', state: 'Arunachal Pradesh', location: 'Tawang–West Kameng, Arunachal Pradesh',
           bestTime: 'Apr – Jun, Sep – Oct', budget: 2600,
           image: './assets/images/cat-mountains.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Gorichen Peak Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Gorichen Peak Commons photo)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Majestic snow-covered peak in the Eastern Himalayas between Tawang and West Kameng.',
         },
       ],
@@ -317,7 +317,7 @@ export const VIBE_CATEGORIES = [
           id: 'ellora-caves', slug: 'ellora-caves', name: 'Ellora Caves', category: 'historical', country: 'India', state: 'Maharashtra', location: 'Chhatrapati Sambhajinagar, Maharashtra',
           bestTime: 'Oct – Mar', budget: 1550,
           image: './assets/images/cat-historical.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Ellora Caves Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Ellora Caves Commons photo)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Rock-cut Buddhist, Hindu, and Jain cave temples including the monolithic Kailasa Temple.',
         },
         {
@@ -383,14 +383,14 @@ export const VIBE_CATEGORIES = [
           id: 'sam-sand-dunes', slug: 'sam-sand-dunes', name: 'Sam Sand Dunes', category: 'deserts', country: 'India', state: 'Rajasthan', location: 'Jaisalmer, Rajasthan',
           bestTime: 'Oct – Feb', budget: 1700,
           image: './assets/images/desert-india.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Sam Sand Dunes Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Sam Sand Dunes Commons photo)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Iconic sweeping sand dunes 40 km west of Jaisalmer, popular for sunset views and Rajasthani folk evenings.',
         },
         {
           id: 'khuri-sand-dunes', slug: 'khuri-sand-dunes', name: 'Khuri Sand Dunes', category: 'deserts', country: 'India', state: 'Rajasthan', location: 'Jaisalmer, Rajasthan',
           bestTime: 'Oct – Feb', budget: 1450,
           image: './assets/images/cat-deserts.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Khuri Sand Dunes Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Khuri Sand Dunes Commons photo)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Quieter village dunes south of Jaisalmer known for serene mud-hut stays and uncrowded desert horizons.',
         },
         {
@@ -411,7 +411,7 @@ export const VIBE_CATEGORIES = [
           id: 'little-rann-of-kutch', slug: 'little-rann-of-kutch', name: 'Little Rann of Kutch', category: 'deserts', country: 'India', state: 'Gujarat', location: 'Kutch, Gujarat',
           bestTime: 'Nov – Feb', budget: 1850,
           image: './assets/images/desert-india.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Little Rann landscape Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Little Rann landscape Commons photo)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Unique saline desert and seasonal wetland sanctuary home to the Indian wild ass and migratory birds.',
         },
       ],
@@ -571,7 +571,7 @@ export const VIBE_CATEGORIES = [
           id: 'vaishno-devi-temple', slug: 'vaishno-devi-temple', name: 'Vaishno Devi Temple', category: 'spiritual', country: 'India', state: 'Jammu and Kashmir', location: 'Katra, Jammu and Kashmir',
           bestTime: 'Mar – Oct', budget: 1650,
           image: './assets/images/cat-spiritual.jpg',
-          imageSource: 'TRIPZEN Local Asset (Pending exact Vaishno Devi Bhawan Commons photo)', imageAttribution: 'TRIPZEN', imageVerified: false,
+          imageSource: 'YatraSetu Local Asset (Pending exact Vaishno Devi Bhawan Commons photo)', imageAttribution: 'YatraSetu', imageVerified: false,
           description: 'Sacred cave shrine perched in the Trikuta Mountains above Katra, reached by a scenic hill trek.',
         },
         {

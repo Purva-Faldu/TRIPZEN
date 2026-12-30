@@ -75,7 +75,7 @@ async function init() {
     renderBudgetDonut(document.getElementById('sharedDonut'), b.lineItems, b.estimatedTotalInr);
     renderBudgetBars(document.getElementById('sharedBars'), b.lineItems);
   } catch (err) {
-    host.innerHTML = `<div class="empty-state"><h3>Link unavailable</h3><p>${escapeHtml(err.message)}</p><a href="../index.html" class="btn btn-primary">Explore TRIPZEN</a></div>`;
+    host.innerHTML = `<div class="empty-state"><h3>Link unavailable</h3><p>${escapeHtml(err.message)}</p><a href="../index.html" class="btn btn-primary">Explore YatraSetu</a></div>`;
   }
 }
 

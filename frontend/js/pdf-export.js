@@ -1,8 +1,8 @@
 /**
- * TRIPZEN Branded PDF Export & Full-Trip Print Report Module
+ * YatraSetu Branded PDF Export & Full-Trip Print Report Module
  * - Primary: Generates a downloadable multi-page `.pdf` file directly via jsPDF.
  * - Fallback: Opens a clean, styled full-trip print-to-PDF window when offline.
- * Respects the TRIPZEN 60:30:10 sage/forest/gold design system.
+ * Respects the YatraSetu 60:30:10 sage/forest/gold design system.
  */
 import { escapeHtml, formatINR, formatLabel, showToast } from './utils.js';
 
@@ -79,7 +79,7 @@ export function downloadTripPdf(trip) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
     doc.setTextColor(212, 154, 85); // #D49A55 warm gold accent
-    doc.text('TRIPZEN  |  Your Journey. Your Budget. Your Perfect Plan.', margin, 32);
+    doc.text('YatraSetu  |  Your Journey. Your Budget. Your Perfect Plan.', margin, 32);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(22);
@@ -259,11 +259,11 @@ export function downloadTripPdf(trip) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.5);
       doc.setTextColor(135, 148, 140);
-      doc.text('TRIPZEN planning estimate | Hotels, dining & fares are sample/estimated values, not live bookings.', margin, pageH - 22);
+      doc.text('YatraSetu planning estimate | Hotels, dining & fares are sample/estimated values, not live bookings.', margin, pageH - 22);
       doc.text(`Page ${i} of ${pageCount}`, pageW - margin, pageH - 22, { align: 'right' });
     }
 
-    const filename = `TRIPZEN-${safeFileSlug(d.name || trip.title)}-${p.durationDays || 1}-days.pdf`;
+    const filename = `YatraSetu-${safeFileSlug(d.name || trip.title)}-${p.durationDays || 1}-days.pdf`;
     doc.save(filename);
     showToast(`Downloaded ${filename}`, 'success');
   } catch (err) {
@@ -288,7 +288,7 @@ export function openFormattedPrintView(trip) {
   <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>${escapeHtml(trip.title || 'TRIPZEN Plan')}</title>
+    <title>${escapeHtml(trip.title || 'YatraSetu Plan')}</title>
     <style>
       body { font-family: 'Segoe UI', Arial, sans-serif; color: #26332E; background: #FFFFFF; margin: 0; padding: 32px; line-height: 1.5; }
       .header { background: #173D35; color: #FFFFFF; padding: 24px 28px; border-radius: 12px; margin-bottom: 20px; }
@@ -313,7 +313,7 @@ export function openFormattedPrintView(trip) {
   <body>
     <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
     <div class="header">
-      <div class="brand">TRIPZEN · Your Journey. Your Budget. Your Perfect Plan.</div>
+      <div class="brand">YatraSetu · Your Journey. Your Budget. Your Perfect Plan.</div>
       <h1>${escapeHtml(trip.title)}</h1>
       <p>${escapeHtml(d.name || '')}${d.country ? ', ' + escapeHtml(d.country) : ''} · ${p.durationDays || 1} Day(s) · ${b.travellers || 1} Traveller(s) · Diet: ${escapeHtml(formatLabel(p.foodPreference))} · Transport: ${escapeHtml(formatLabel(p.preferredTransport))}</p>
     </div>
@@ -341,7 +341,7 @@ export function openFormattedPrintView(trip) {
         </table>
       </div>
     `).join('')}
-    <p class="note">TRIPZEN Disclaimer: Hotel listings, ratings, dining suggestions, and transport fares are sample/estimated planning figures when live APIs are unconfigured.</p>
+    <p class="note">YatraSetu Disclaimer: Hotel listings, ratings, dining suggestions, and transport fares are sample/estimated planning figures when live APIs are unconfigured.</p>
   </body>
   </html>`;
 

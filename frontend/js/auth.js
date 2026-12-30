@@ -85,7 +85,7 @@ async function init() {
         password: document.getElementById('regPassword').value,
       });
       clearUserCache();
-      showToast('Account created! Welcome to TRIPZEN.', 'success');
+      showToast('Account created! Welcome to YatraSetu.', 'success');
       safeRedirect(nextUrl);
     } catch (err) {
       const detail = err.details?.[0]?.message;

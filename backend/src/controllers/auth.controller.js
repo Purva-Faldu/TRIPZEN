@@ -9,7 +9,7 @@ const register = asyncHandler(async (req, res) => {
   const csrfToken = authService.setAuthCookies(res, accessToken, refreshToken);
   res.status(201).json({
     success: true,
-    message: 'Welcome to TRIPZEN! Your account has been created.',
+    message: 'Welcome to YatraSetu! Your account has been created.',
     data: { user, csrfToken },
   });
 });

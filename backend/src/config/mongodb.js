@@ -12,10 +12,10 @@ async function connectMongoDB() {
       serverSelectionTimeoutMS: 5000,
     });
     isConnected = true;
-    console.log(`[TRIPZEN] Connected to MongoDB: ${mongoose.connection.name}`);
+    console.log(`[YatraSetu] Connected to MongoDB: ${mongoose.connection.name}`);
     return mongoose.connection;
   } catch (err) {
-    console.error('[TRIPZEN] MongoDB connection error:', err.message);
+    console.error('[YatraSetu] MongoDB connection error:', err.message);
     throw err;
   }
 }

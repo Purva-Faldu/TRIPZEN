@@ -35,12 +35,12 @@ async function sendPasswordResetEmail(email, resetLink) {
   await mailer.sendMail({
     from: env.emailFrom,
     to: email,
-    subject: 'TRIPZEN – Reset Your Password',
-    text: `You requested a password reset for your TRIPZEN account.\n\nReset link (valid for 1 hour): ${resetLink}\n\nIf you did not request this, you can safely ignore this email.`,
+    subject: 'YatraSetu – Reset Your Password',
+    text: `You requested a password reset for your YatraSetu account.\n\nReset link (valid for 1 hour): ${resetLink}\n\nIf you did not request this, you can safely ignore this email.`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#17212B;">
-        <h2 style="color:#087F5B;">TRIPZEN Password Reset</h2>
-        <p>You requested to reset your TRIPZEN password. Click the button below within 1 hour:</p>
+        <h2 style="color:#087F5B;">YatraSetu Password Reset</h2>
+        <p>You requested to reset your YatraSetu password. Click the button below within 1 hour:</p>
         <p style="margin:24px 0;"><a href="${resetLink}" style="background:#087F5B;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;">Reset Password</a></p>
         <p style="font-size:13px;color:#64748B;">If you didn't request this, you can safely ignore this email.</p>
       </div>

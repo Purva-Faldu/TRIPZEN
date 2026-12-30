@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * TRIPZEN Smart Itinerary Generation Engine
+ * YatraSetu Smart Itinerary Generation Engine
  * Builds realistic, well-paced day-wise schedules with free time, rest windows,
  * realistic local travel times, strict dietary meal matches, and honest budgets.
  */

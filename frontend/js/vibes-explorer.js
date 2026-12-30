@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Interactive Layered Destination Explorer
+ * YatraSetu Interactive Layered Destination Explorer
  * - Smooth CSS class-based card-stack slide transitions (no abrupt DOM replacement)
  * - Clicking a destination card ONLY selects it & brings it forward
  * - Trip Planner opens EXCLUSIVELY via the explicit "Explore Destination" button

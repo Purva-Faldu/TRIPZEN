@@ -32,7 +32,7 @@ const destinationSchema = new mongoose.Schema(
 const tripSchema = new mongoose.Schema(
   {
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    title: { type: String, default: 'My TRIPZEN Journey' },
+    title: { type: String, default: 'My YatraSetu Journey' },
     destination: {
       slug: String,
       name: String,

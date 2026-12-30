@@ -32,7 +32,7 @@ const generateTrip = asyncHandler(async (req, res) => {
   res.json({
     success: true,
     message: plan.budget.isSufficient
-      ? 'Your personalized TRIPZEN itinerary is ready.'
+      ? 'Your personalized YatraSetu itinerary is ready.'
       : 'Itinerary generated with budget warnings and cost-saving alternatives.',
     data: plan,
   });

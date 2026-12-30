@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * TRIPZEN AI Travel Assistant Service
+ * YatraSetu AI Travel Assistant Service
  * - Server-side only (never exposes API keys to the browser).
  * - Supports OpenAI-compatible APIs & Google Gemini when configured.
  * - Includes an intelligent context-aware fallback engine when AI keys are unset.
@@ -29,7 +29,7 @@ function buildSystemPrompt(tripContext) {
     : 'No active trip selected yet.';
 
   return [
-    'You are TRIPZEN AI Travel Assistant, a calm, practical, budget-conscious travel planner.',
+    'You are YatraSetu AI Travel Assistant, a calm, practical, budget-conscious travel planner.',
     'Always respect dietary preferences (especially Pure Veg, Jain, Vegan).',
     'Never fabricate live ticket availability, real-time prices, or booking URLs. Label cost figures as estimates.',
     'Keep answers concise, actionable, and formatted with clear bullet points in INR (₹).',
@@ -157,7 +157,7 @@ function smartFallbackReply(message, tripContext) {
   }
 
   return {
-    reply: `I'm your TRIPZEN Assistant (running in smart built-in mode right now while no live AI API key is configured).\n\nFor your **${days}-day ${destName}** plan (₹${estTotal.toLocaleString('en-IN')} est. / ₹${currentBudget.toLocaleString('en-IN')} budget), try asking:\n• "Can I complete this trip in ₹10,000?"\n• "Suggest cheaper hotels."\n• "Replace expensive transportation."\n• "Add more adventure activities."\n• "Make my trip more relaxed."\n• "Suggest hidden places."\n• "Change my itinerary from ${days} days to ${Math.min(30, days + 2)} days."`,
+    reply: `I'm your YatraSetu Assistant (running in smart built-in mode right now while no live AI API key is configured).\n\nFor your **${days}-day ${destName}** plan (₹${estTotal.toLocaleString('en-IN')} est. / ₹${currentBudget.toLocaleString('en-IN')} budget), try asking:\n• "Can I complete this trip in ₹10,000?"\n• "Suggest cheaper hotels."\n• "Replace expensive transportation."\n• "Add more adventure activities."\n• "Make my trip more relaxed."\n• "Suggest hidden places."\n• "Change my itinerary from ${days} days to ${Math.min(30, days + 2)} days."`,
     suggestedPatch: null,
   };
 }

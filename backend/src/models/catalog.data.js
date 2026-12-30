@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * TRIPZEN Curated Sample & Estimated Catalog Data.
+ * YatraSetu Curated Sample & Estimated Catalog Data.
  * NOTE: Hotels, restaurants, prices, and transport figures in this file are
  * SAMPLE/ESTIMATED planning values for offline & fallback operation — never
  * live availability, real-time fares, or verified booking links.
@@ -432,7 +432,7 @@ const DEMO_TESTIMONIALS = [
     authorName: 'Aarav Mehta',
     authorLabel: 'Demo Testimonial · Solo Traveller',
     rating: 5,
-    comment: 'TRIPZEN stretched a ₹12,000 budget into a calm 4-day Rishikesh plan with realistic rest time, honest transport comparisons, and zero surprise costs.',
+    comment: 'YatraSetu stretched a ₹12,000 budget into a calm 4-day Rishikesh plan with realistic rest time, honest transport comparisons, and zero surprise costs.',
     isDemo: true,
   },
   {

@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Interactive Map Module
+ * YatraSetu Interactive Map Module
  * Renders sightseeing stops, hotels, restaurants & arrival hub with route lines,
  * Haversine distance estimates, and external "Open in Maps" links.
  * Uses Leaflet (OpenStreetMap) when available, with a crisp SVG coordinate map fallback.

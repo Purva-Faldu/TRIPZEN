@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Pure-SVG Budget Chart Renderer
+ * YatraSetu Pure-SVG Budget Chart Renderer
  * Harmonized 60:30:10 Sage, Forest & Warm Gold Palette.
  */
 import { escapeHtml, formatINR } from './utils.js';

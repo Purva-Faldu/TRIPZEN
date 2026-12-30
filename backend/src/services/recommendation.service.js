@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * TRIPZEN Hotel, Restaurant & Transport Recommendation Service.
+ * YatraSetu Hotel, Restaurant & Transport Recommendation Service.
  * - Strictly enforces dietary restrictions (e.g., Jain never gets onion/garlic/non-veg).
  * - Clearly labels ALL entries as sample/estimated when live external APIs are unconfigured.
  */

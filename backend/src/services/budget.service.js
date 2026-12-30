@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * TRIPZEN Budget Calculation & Optimization Engine
+ * YatraSetu Budget Calculation & Optimization Engine
  * Produces realistic 8-bucket breakdowns and NEVER silently exceeds the user's budget.
  */
 

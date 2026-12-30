@@ -1,9 +1,9 @@
 /**
- * TRIPZEN Public Frontend Configuration
+ * YatraSetu Public Frontend Configuration
  * No API keys or secrets are ever placed in frontend JavaScript.
  */
 export const APP_CONFIG = {
-  brandName: 'TRIPZEN',
+  brandName: 'YatraSetu',
   tagline: 'Your Journey. Your Budget. Your Perfect Plan.',
   apiBaseUrl: '/api',
   currencySymbol: '₹',

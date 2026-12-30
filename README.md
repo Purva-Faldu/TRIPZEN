@@ -1,15 +1,15 @@
-# TRIPZEN — AI-Powered Smart Travel Planning Platform
+# YatraSetu — AI-Powered Smart Travel Planning Platform
 
 **Tagline:** *"Your Journey. Your Budget. Your Perfect Plan."*
 
-TRIPZEN is a full-stack, responsive, modular travel-planning web application built with **HTML5, CSS3, Vanilla JavaScript (ES6+)** on the frontend and **Node.js, Express.js, PostgreSQL, and Redis** on the backend.
+YatraSetu is a full-stack, responsive, modular travel-planning web application built with **HTML5, CSS3, Vanilla JavaScript (ES6+)** on the frontend and **Node.js, Express.js, PostgreSQL, and Redis** on the backend.
 
 ---
 
 ## Architecture Highlights
 
 - **Frontend (No React/Angular/Vue):** Modular ES6+ scripts using the Fetch API, pure-SVG budget charts, Leaflet/OpenStreetMap + SVG fallback route maps, bespoke responsive CSS design system (`Outfit` + `Plus Jakarta Sans`, Deep Emerald `#087F5B`, Dark Navy `#102A43`, Warm Orange `#FF9F43`).
-- **Landing Page (`frontend/index.html`):** Dedicated product introduction & showcase with all 11 sections — hero, intro, 4-step workflow, 8 category image cards, why choose TRIPZEN, featured destinations, features, clearly labeled demo testimonials, FAQ accordion, and footer. No questionnaire on the landing page.
+- **Landing Page (`frontend/index.html`):** Dedicated product introduction & showcase with all 11 sections — hero, intro, 4-step workflow, 8 category image cards, why choose YatraSetu, featured destinations, features, clearly labeled demo testimonials, FAQ accordion, and footer. No questionnaire on the landing page.
 - **9-Step Smart Trip Planner (`frontend/pages/planner.html`):** Budget presets/custom + basis, domestic/international searchable destination picker, 14 image-based multi-select categories, travellers/dates, 8 accommodation types + room options, 6 strict dietary options + 5 dining styles, 8 transport modes, duration (1–30/custom), 10 travel styles, and final review screen. Plan freely without registration.
 - **Smart Itinerary & Budget Engine:** Realistic paced schedules with rest periods, travel buffers, 8-category expense breakdowns, emergency buffer, shortfall detection, and practical cost-saving alternatives. Never silently exceeds your selected budget.
 - **Honest Data Labeling:** Sample/estimated hotels, ratings, dining spots, and transport fares are explicitly labeled as `sample` or `estimated` whenever live external travel APIs are not configured. No fabricated booking links or fake ticket availability.
@@ -25,7 +25,7 @@ TRIPZEN is a full-stack, responsive, modular travel-planning web application bui
 ## Project Structure
 
 ```text
-TRIPZEN/
+YatraSetu/
 ├── frontend/
 │   ├── index.html
 │   ├── pages/         (planner, dashboard, auth, destinations, shared, profile)
