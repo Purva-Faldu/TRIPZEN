@@ -15,7 +15,28 @@ export class ApiError extends Error {
   }
 }
 
-async function request(path, options = {}) {
+let refreshPromise = null;
+
+async function refreshSessionOnce() {
+  if (refreshPromise) return refreshPromise;
+  refreshPromise = (async () => {
+    try {
+      const res = await fetch(`${APP_CONFIG.apiBaseUrl}/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      return res.ok;
+    } catch {
+      return false;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+  return refreshPromise;
+}
+
+async function request(path, options = {}, _retried = false) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), options.timeoutMs || APP_CONFIG.defaultTimeoutMs);
 
@@ -42,6 +63,20 @@ async function request(path, options = {}) {
 
     const contentType = res.headers.get('content-type') || '';
     const data = contentType.includes('application/json') ? await res.json() : null;
+
+    if (
+      res.status === 401 &&
+      !_retried &&
+      !path.startsWith('/auth/login') &&
+      !path.startsWith('/auth/register') &&
+      !path.startsWith('/auth/refresh') &&
+      !path.startsWith('/auth/logout')
+    ) {
+      const refreshed = await refreshSessionOnce();
+      if (refreshed) {
+        return request(path, options, true);
+      }
+    }
 
     if (!res.ok) {
       throw new ApiError(

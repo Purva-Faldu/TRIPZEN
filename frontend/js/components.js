@@ -19,7 +19,16 @@ export async function getCurrentUser(force = false) {
   currentUserPromise = (async () => {
     try {
       const res = await api.get('/auth/session');
-      currentUserCache = res?.data?.user || false;
+      if (res?.data?.user) {
+        currentUserCache = res.data.user;
+      } else {
+        try {
+          const refreshed = await api.post('/auth/refresh');
+          currentUserCache = refreshed?.data?.user || false;
+        } catch (_) {
+          currentUserCache = false;
+        }
+      }
     } catch (_) {
       currentUserCache = false;
     } finally {
@@ -128,9 +137,15 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     `
     : `
     <div class="container nav-inner">
-      <a href="${p}index.html" class="brand-logo" aria-label="YatraSetu Home">
-        ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
-      </a>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button type="button" class="btn-back" id="navBackBtn" aria-label="Go Back" title="Go Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Back</span>
+        </button>
+        <a href="${p}index.html" class="brand-logo" aria-label="YatraSetu Home">
+          ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
+        </a>
+      </div>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="${p}index.html" data-nav="home">Home</a></li>
@@ -160,6 +175,15 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
   } else {
     syncAdaptiveLogos(host);
   }
+
+  const backBtn = host.querySelector('#navBackBtn');
+  backBtn?.addEventListener('click', () => {
+    if (window.history.length > 1 && document.referrer && document.referrer.startsWith(window.location.origin)) {
+      window.history.back();
+    } else {
+      window.location.href = `${p}index.html`;
+    }
+  });
 
   const closeMobileMenu = () => {
     if (host.classList.contains('menu-open')) {
