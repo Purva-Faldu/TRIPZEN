@@ -601,7 +601,6 @@ html, body {
 
 .adaptive-logo-img--light-bg {
   display: block;
-  filter: drop-shadow(0 1px 2px rgba(16, 42, 67, 0.45));
 }
 
 /* Dark background contexts: explicit dark variant, dark-section, dark theme, footer, or hero navbar */
@@ -627,7 +626,6 @@ html, body {
 .adaptive-logo[data-resolved-theme="light"] .adaptive-logo-img--light-bg,
 .adaptive-logo[data-logo-variant="light"] .adaptive-logo-img--light-bg {
   display: block;
-  filter: drop-shadow(0 1px 2px rgba(16, 42, 67, 0.45));
 }
 
 .adaptive-logo[data-resolved-theme="light"] .adaptive-logo-img--dark-bg,
