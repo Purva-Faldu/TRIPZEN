@@ -1,5 +1,5 @@
 /**
- * TRIPZEN Shared UI Components (Navbar, Footer & Session Sync)
+ * YatraSetu Shared UI Components (Navbar, Footer & Session Sync)
  */
 import { api } from './api.js';
 import { escapeHtml, getSvgIcon } from './utils.js';
@@ -42,14 +42,14 @@ export function clearUserCache() {
  * dark-background (white + gold) logo based on the active header/theme context
  * or an explicit `variant` ('auto' | 'light' | 'dark').
  */
-export function AdaptiveLogo({ basePrefix = '', variant = 'auto', height = '56px', className = '' } = {}) {
+export function AdaptiveLogo({ basePrefix = '', variant = 'auto', height = '68px', className = '' } = {}) {
   const p = basePrefix;
   const cls = ['adaptive-logo', className].filter(Boolean).join(' ');
   const styleAttr = height ? `style="height:${height};width:auto;"` : '';
   return `
     <span class="${cls}" data-logo-variant="${variant}">
-      <img src="${p}assets/images/tripzen-logo.png" alt="TRIPZEN" class="adaptive-logo-img adaptive-logo-img--light-bg" ${styleAttr} />
-      <img src="${p}assets/images/tripzen-logo-light.png" alt="TRIPZEN" class="adaptive-logo-img adaptive-logo-img--dark-bg" ${styleAttr} />
+      <img src="${p}assets/images/yatrasetu-logo.png" alt="YatraSetu" class="adaptive-logo-img adaptive-logo-img--light-bg" ${styleAttr} />
+      <img src="${p}assets/images/yatrasetu-logo-dark.png" alt="YatraSetu" class="adaptive-logo-img adaptive-logo-img--dark-bg" ${styleAttr} />
     </span>
   `;
 }
@@ -104,7 +104,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
   host.innerHTML = isHeroHome
     ? `
     <div class="container nav-inner-centered" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;">
-      <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home" style="justify-self:start;">
+      <a href="${p}index.html" class="brand-logo" aria-label="YatraSetu Home" style="justify-self:start;">
         ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
       </a>
 
@@ -128,7 +128,7 @@ export function renderNavbar(activeKey = 'home', basePrefix = '') {
     `
     : `
     <div class="container nav-inner">
-      <a href="${p}index.html" class="brand-logo" aria-label="TRIPZEN Home">
+      <a href="${p}index.html" class="brand-logo" aria-label="YatraSetu Home">
         ${AdaptiveLogo({ basePrefix: p, variant: 'auto' })}
       </a>
 
@@ -330,7 +330,7 @@ export function renderFooter(basePrefix = '') {
         <div>
           <h4>Explore</h4>
           <ul class="footer-links">
-            <li><a href="${p}index.html#about">About TRIPZEN</a></li>
+            <li><a href="${p}index.html#about">About YatraSetu</a></li>
             <li><a href="${p}pages/destinations.html">Destinations</a></li>
             <li><a href="${p}pages/planner.html">Smart Trip Planner</a></li>
             <li><a href="${p}pages/dashboard.html">Trip Dashboard</a></li>
@@ -358,7 +358,7 @@ export function renderFooter(basePrefix = '') {
       </div>
 
       <div class="footer-bottom">
-        <span>© ${year} TRIPZEN. All rights reserved.</span>
+        <span>© ${year} YatraSetu. All rights reserved.</span>
         <span>Built with security, calm pacing, and honest budgeting in mind.</span>
       </div>
     </div>

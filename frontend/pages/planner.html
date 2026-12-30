@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Trip Planner — TRIPZEN</title>
+  <title>Smart Trip Planner — YatraSetu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/variables.css" />
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/planner.css" />
-  <link rel="icon" type="image/png" href="../assets/images/tripzen-icon.png" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png" />
 </head>
 <body>
   <header id="site-navbar"></header>
@@ -39,7 +42,7 @@
         <!-- STEP 1: BUDGET -->
         <section class="step-panel active" data-step="1">
           <h2>What is your total trip budget?</h2>
-          <p class="step-sub">Choose a preset or enter a custom amount in INR (₹). TRIPZEN will never silently exceed your limit.</p>
+          <p class="step-sub">Choose a preset or enter a custom amount in INR (₹). YatraSetu will never silently exceed your limit.</p>
 
           <div class="chip-grid" id="budgetPresets">
             <button type="button" class="choice-card" data-budget="5000">₹5,000<span class="sub">Quick break</span></button>
@@ -71,7 +74,7 @@
         <!-- STEP 2: DESTINATION TYPE -->
         <section class="step-panel" data-step="2">
           <h2>Where do you want to travel?</h2>
-          <p class="step-sub">Choose domestic or international, and either pick a specific destination or stay open to TRIPZEN suggestions.</p>
+          <p class="step-sub">Choose domestic or international, and either pick a specific destination or stay open to YatraSetu suggestions.</p>
 
           <div class="two-col" style="margin-bottom:1.25rem;">
             <div class="form-group">
@@ -98,7 +101,7 @@
             <div class="dest-suggest-grid" id="destSuggestGrid"></div>
           </div>
           <div id="openDestNotice" class="notice notice-info">
-            <div>TRIPZEN will automatically recommend the best destination matching your budget, duration, and selected travel experience categories.</div>
+            <div>YatraSetu will automatically recommend the best destination matching your budget, duration, and selected travel experience categories.</div>
           </div>
         </section>
 
@@ -273,7 +276,7 @@
         <!-- STEP 10: FINAL REVIEW -->
         <section class="step-panel" data-step="10">
           <h2>Review your trip preferences</h2>
-          <p class="step-sub">Double-check your choices before TRIPZEN builds your personalized day-wise itinerary and budget breakdown.</p>
+          <p class="step-sub">Double-check your choices before YatraSetu builds your personalized day-wise itinerary and budget breakdown.</p>
           <div class="review-grid" id="reviewSummary"></div>
         </section>
 
@@ -294,7 +297,7 @@
       <div class="modal-header" style="margin-bottom:var(--space-3);">
         <div>
           <span class="eyebrow" style="margin-bottom:var(--space-2);">Required Before Generation</span>
-          <h2 id="plannerAuthTitle" style="font-size:var(--fs-sub);color:var(--color-dark);">Your Journey Starts with TRIPZEN</h2>
+          <h2 id="plannerAuthTitle" style="font-size:var(--fs-sub);color:var(--color-dark);">Your Journey Starts with YatraSetu</h2>
         </div>
         <button type="button" id="closePlannerAuthBtn" style="font-size:1.5rem;color:var(--color-text-muted);" aria-label="Close login modal">×</button>
       </div>
