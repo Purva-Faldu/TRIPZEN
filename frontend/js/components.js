@@ -42,7 +42,7 @@ export function clearUserCache() {
  * dark-background (white + gold) logo based on the active header/theme context
  * or an explicit `variant` ('auto' | 'light' | 'dark').
  */
-export function AdaptiveLogo({ basePrefix = '', variant = 'auto', height = '56px', className = '' } = {}) {
+export function AdaptiveLogo({ basePrefix = '', variant = 'auto', height = '68px', className = '' } = {}) {
   const p = basePrefix;
   const cls = ['adaptive-logo', className].filter(Boolean).join(' ');
   const styleAttr = height ? `style="height:${height};width:auto;"` : '';
