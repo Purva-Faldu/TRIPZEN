@@ -48,8 +48,8 @@ export function AdaptiveLogo({ basePrefix = '', variant = 'auto', height = '68px
   const styleAttr = height ? `style="height:${height};width:auto;"` : '';
   return `
     <span class="${cls}" data-logo-variant="${variant}">
-      <img src="${p}assets/images/yatrasetu-logo.jpg" alt="YatraSetu" class="adaptive-logo-img adaptive-logo-img--light-bg" ${styleAttr} />
-      <img src="${p}assets/images/yatrasetu-logo.jpg" alt="YatraSetu" class="adaptive-logo-img adaptive-logo-img--dark-bg" ${styleAttr} />
+      <img src="${p}assets/images/yatrasetu-logo.png" alt="YatraSetu" class="adaptive-logo-img adaptive-logo-img--light-bg" ${styleAttr} />
+      <img src="${p}assets/images/yatrasetu-logo.png" alt="YatraSetu" class="adaptive-logo-img adaptive-logo-img--dark-bg" ${styleAttr} />
     </span>
   `;
 }
