@@ -71,18 +71,20 @@ function safeUser(user) {
 }
 
 async function register({ fullName, email, password }) {
-  const existing = await userModel.findByEmail(email);
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const existing = await userModel.findByEmail(cleanEmail);
   if (existing) {
     throw new AppError(409, 'An account with this email already exists. Please sign in instead.', 'EMAIL_EXISTS');
   }
   const passwordHash = await bcrypt.hash(password, env.bcryptRounds);
-  const user = await userModel.createUser({ fullName, email, passwordHash });
+  const user = await userModel.createUser({ fullName, email: cleanEmail, passwordHash });
   const tokens = signTokens(user);
   return { user: safeUser(user), ...tokens };
 }
 
 async function login({ email, password }) {
-  const user = await userModel.findByEmail(email);
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const user = await userModel.findByEmail(cleanEmail);
   if (!user || !user.isActive) {
     throw new AppError(401, 'Invalid email or password.', 'INVALID_CREDENTIALS');
   }

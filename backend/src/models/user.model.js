@@ -4,7 +4,7 @@ const db = require('../config/db');
 const { isMemory, mem, newId } = require('./store');
 
 async function findByEmail(email) {
-  const normalized = email.toLowerCase();
+  const normalized = String(email || '').trim().toLowerCase();
   if (isMemory()) {
     const id = mem.usersByEmail.get(normalized);
     return id ? mem.users.get(id) || null : null;
@@ -55,7 +55,7 @@ async function findById(id) {
 }
 
 async function createUser({ fullName, email, passwordHash, role = 'user' }) {
-  const normalized = email.toLowerCase();
+  const normalized = String(email || '').trim().toLowerCase();
   if (isMemory()) {
     const id = newId();
     const now = new Date().toISOString();
