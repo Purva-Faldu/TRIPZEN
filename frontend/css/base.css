@@ -503,8 +503,19 @@ html, body {
 
 .navbar.navbar-hero .brand-logo,
 .navbar.navbar-hero .nav-links a,
-.navbar.navbar-hero .nav-actions .btn-ghost {
+.navbar.navbar-hero .nav-actions .btn-ghost,
+.navbar.navbar-hero .nav-actions .btn-outline {
   color: #FFFFFF;
+}
+
+.navbar.navbar-hero .nav-actions .btn-outline {
+  border-color: rgba(255, 253, 248, 0.45);
+}
+
+.navbar.navbar-hero.nav-scrolled .nav-actions .btn-outline,
+.navbar.navbar-hero.navbar-scrolled .nav-actions .btn-outline {
+  color: var(--color-text, #102A43);
+  border-color: var(--color-border-strong, rgba(16, 42, 67, 0.16));
 }
 
 .navbar.navbar-hero .nav-toggle {
